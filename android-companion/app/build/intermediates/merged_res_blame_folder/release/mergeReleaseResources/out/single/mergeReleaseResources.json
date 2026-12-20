@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "org.aisemut.remothp.app-release-32:/xml_accessibility_service_config.xml.flat",
+        "source": "org.aisemut.remothp.app-main-33:/xml/accessibility_service_config.xml"
+    },
+    {
+        "merged": "org.aisemut.remothp.app-release-32:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "org.aisemut.remothp.app-main-33:/mipmap-xxxhdpi/ic_launcher.png"
+    }
+]

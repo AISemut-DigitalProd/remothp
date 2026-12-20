@@ -1,0 +1,20 @@
+{
+    "logs": [
+        {
+            "outputFile": "org.aisemut.remothp.app-mergeReleaseResources-30:/values-watch-v20/values-watch-v20.xml",
+            "map": [
+                {
+                    "source": "/Users/obiesan/.gradle/caches/9.5.1/transforms/5a28e950379ef62c94b133c94c19e3e2/transformed/appcompat-1.7.0/res/values-watch-v20/values-watch-v20.xml",
+                    "from": {
+                        "startLines": "2,5,8",
+                        "startColumns": "4,4,4",
+                        "startOffsets": "55,214,385",
+                        "endLines": "4,7,10",
+                        "endColumns": "12,12,12",
+                        "endOffsets": "209,380,553"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,4 @@
+#Sun Dec 20 10:17:00 WIB 2026
+base.0=/Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/build/intermediates/dex/release/mergeDexRelease/classes.dex
+path.0=classes.dex
+renamed.0=classes.dex
