@@ -3,15 +3,15 @@ import AppKit
 
 public struct OnboardingView: View {
     private enum ConnectionTab: String, CaseIterable {
-        case easy = "Easy (No Dev Options)"
-        case pro = "Pro (Zero-Install ADB)"
+        case easy = "Easy Wi-Fi"
+        case pro = "Pro (USB / ADB)"
     }
 
     @ObservedObject var state: AppState
     @State private var activeTab: ConnectionTab = .easy
-    @State private var showGuide: Bool = false
     @State private var showSettings: Bool = false
     @State private var showPairingForm: Bool = false
+    @State private var copiedCode: Bool = false
 
     public init(state: AppState) {
         self.state = state
@@ -20,52 +20,51 @@ public struct OnboardingView: View {
     public var body: some View {
         VStack(spacing: 0) {
             headerBar
-            Divider().overlay(Color.white.opacity(0.08))
 
+            // Clean pill tab switcher
             Picker("", selection: $activeTab) {
                 ForEach(ConnectionTab.allCases, id: \.self) { tab in
                     Text(tab.rawValue).tag(tab)
                 }
             }
             .pickerStyle(.segmented)
-            .padding(.horizontal, 16)
-            .padding(.top, 12)
-            .padding(.bottom, 4)
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
 
             ScrollView(.vertical, showsIndicators: false) {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(spacing: 14) {
                     if activeTab == .easy {
                         easyCompanionCard
                     } else {
-                        environmentCard
+                        environmentRow
                         devicesSection
                         nearbyWirelessSection
                     }
-                    collapsibleGuide
+
                     if showSettings {
                         settingsSection
                     }
                 }
-                .padding(18)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 18)
             }
 
-            Divider().overlay(Color.white.opacity(0.08))
             footerBar
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
                 .fill(.ultraThinMaterial)
                 .overlay(
-                    RoundedRectangle(cornerRadius: 24, style: .continuous)
-                        .fill(Color(nsColor: .windowBackgroundColor).opacity(0.65))
+                    RoundedRectangle(cornerRadius: 26, style: .continuous)
+                        .fill(Color(nsColor: .windowBackgroundColor).opacity(0.76))
                 )
         )
         .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
+            RoundedRectangle(cornerRadius: 26, style: .continuous)
                 .strokeBorder(Color.white.opacity(0.14), lineWidth: 1)
         )
-        .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         .preferredColorScheme(.dark)
     }
 
@@ -75,25 +74,19 @@ public struct OnboardingView: View {
         HStack(spacing: 10) {
             ZStack {
                 RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .fill(
-                        LinearGradient(
-                            colors: [Color.accentColor.opacity(0.9), Color.blue.opacity(0.65)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    )
+                    .fill(Color.accentColor)
                     .frame(width: 30, height: 30)
                 Image(systemName: "iphone.gen3")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(.white)
             }
 
-            VStack(alignment: .leading, spacing: 1) {
+            VStack(alignment: .leading, spacing: 0) {
                 Text("RemotHP")
-                    .font(.system(size: 14, weight: .semibold))
-                Text("Android Mirroring • 1:1 & Foldable Ready")
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 15, weight: .bold))
+                Text(state.companionPort != nil ? "Ready to connect" : "Starting receiver...")
+                    .font(.system(size: 11))
+                    .foregroundStyle(state.companionPort != nil ? Color.green.opacity(0.95) : .secondary)
             }
 
             Spacer()
@@ -102,128 +95,165 @@ public struct OnboardingView: View {
                 state.alwaysOnTop.toggle()
             } label: {
                 Image(systemName: state.alwaysOnTop ? "pin.fill" : "pin")
-                    .font(.system(size: 12, weight: .medium))
+                    .font(.system(size: 11.5, weight: .semibold))
                     .foregroundStyle(state.alwaysOnTop ? Color.accentColor : .secondary)
-                    .frame(width: 26, height: 26)
-                    .background(Color.white.opacity(state.alwaysOnTop ? 0.12 : 0.06), in: Circle())
+                    .frame(width: 28, height: 28)
+                    .background(Color.white.opacity(state.alwaysOnTop ? 0.14 : 0.06), in: Circle())
             }
             .buttonStyle(.plain)
-            .help("Always on Top")
+            .help("Always on Top (Cmd+T)")
 
             Button {
                 withAnimation(.easeInOut(duration: 0.18)) {
                     showSettings.toggle()
                 }
             } label: {
-                Image(systemName: "slider.horizontal.3")
-                    .font(.system(size: 12, weight: .medium))
+                Image(systemName: "gearshape")
+                    .font(.system(size: 11.5, weight: .semibold))
                     .foregroundStyle(showSettings ? Color.accentColor : .secondary)
-                    .frame(width: 26, height: 26)
-                    .background(Color.white.opacity(showSettings ? 0.12 : 0.06), in: Circle())
+                    .frame(width: 28, height: 28)
+                    .background(Color.white.opacity(showSettings ? 0.14 : 0.06), in: Circle())
             }
             .buttonStyle(.plain)
-            .help("Settings & Scale")
+            .help("Settings")
 
             Button {
                 NSApp.terminate(nil)
             } label: {
                 Image(systemName: "xmark")
-                    .font(.system(size: 11, weight: .semibold))
+                    .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(.secondary)
-                    .frame(width: 26, height: 26)
+                    .frame(width: 28, height: 28)
                     .background(Color.white.opacity(0.06), in: Circle())
             }
             .buttonStyle(.plain)
             .help("Quit RemotHP")
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 13)
+        .padding(.horizontal, 20)
+        .padding(.top, 16)
+        .padding(.bottom, 12)
     }
 
-    // MARK: - Easy Mode (Companion App — No Developer Options)
+    // MARK: - Easy Mode (Clean, Large Pair Code for Everyday Users)
 
     private var easyCompanionCard: some View {
-        VStack(spacing: 12) {
-            HStack(spacing: 6) {
-                Circle()
-                    .fill(state.companionPort != nil ? Color.green : Color.orange)
-                    .frame(width: 7, height: 7)
-                Text(state.companionPort != nil ? "Ready for RemotHP Android App (Wi-Fi / Hotspot)" : "Starting local receiver...")
-                    .font(.system(size: 11, weight: .semibold))
-                Spacer()
-            }
+        VStack(spacing: 16) {
+            // HUGE, High-Contrast Pair Code Card
+            VStack(spacing: 8) {
+                Text("PAIR CODE")
+                    .font(.system(size: 10.5, weight: .bold))
+                    .tracking(1.6)
+                    .foregroundStyle(.secondary)
 
-            if let qrImage = state.companionQRImage {
-                VStack(spacing: 8) {
+                Text(state.companionServer.pairingToken)
+                    .font(.system(size: 40, weight: .bold, design: .rounded))
+                    .tracking(6)
+                    .foregroundStyle(.white)
+                    .textSelection(.enabled)
+                    .padding(.vertical, 2)
+
+                HStack(spacing: 8) {
+                    Button {
+                        let pb = NSPasteboard.general
+                        pb.clearContents()
+                        pb.setString(state.companionServer.pairingToken, forType: .string)
+                        withAnimation(.easeInOut(duration: 0.15)) { copiedCode = true }
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
+                            withAnimation(.easeInOut(duration: 0.2)) { copiedCode = false }
+                        }
+                    } label: {
+                        Label(copiedCode ? "Copied" : "Copy Code", systemImage: copiedCode ? "checkmark" : "doc.on.doc")
+                            .font(.system(size: 11, weight: .semibold))
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+
+                    Text("\(state.companionHostIP ?? "—"):\(state.companionPort.map(String.init) ?? "—")")
+                        .font(.system(size: 10.5, weight: .medium, design: .monospaced))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 9)
+                        .padding(.vertical, 5)
+                        .background(Color.white.opacity(0.06), in: Capsule())
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 18)
+            .padding(.horizontal, 14)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [Color.accentColor.opacity(0.22), Color.white.opacity(0.04)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .strokeBorder(Color.accentColor.opacity(0.35), lineWidth: 1)
+            )
+
+            // Compact QR Code + 3 Simple Steps
+            HStack(alignment: .center, spacing: 14) {
+                if let qrImage = state.companionQRImage {
                     Image(nsImage: qrImage)
                         .interpolation(.none)
                         .resizable()
-                        .frame(width: 158, height: 158)
-                        .padding(10)
-                        .background(Color.white, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                        .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
-
-                    Text("Open RemotHP app on Android & scan QR or tap auto-discovered Mac")
-                        .font(.system(size: 10.5))
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
+                        .frame(width: 104, height: 104)
+                        .padding(7)
+                        .background(Color.white, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                        .shadow(color: .black.opacity(0.22), radius: 8, y: 3)
                 }
+
+                VStack(alignment: .leading, spacing: 9) {
+                    stepRow("1", "Open RemotHP app on your Android phone.")
+                    stepRow("2", "Use the same Wi-Fi (or phone Hotspot).")
+                    stepRow("3", "Type the big code above & tap Start.")
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
+            .padding(12)
+            .background(Color.white.opacity(0.04), in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(Color.white.opacity(0.07), lineWidth: 1)
+            )
 
-            HStack(spacing: 10) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("MAC ADDRESS")
-                        .font(.system(size: 9, weight: .semibold))
-                        .foregroundStyle(.tertiary)
-                    Text("\(state.companionHostIP ?? "—"):\(state.companionPort.map(String.init) ?? "—")")
-                        .font(.system(size: 11.5, weight: .semibold, design: .monospaced))
-                }
-                Spacer()
-                VStack(alignment: .trailing, spacing: 2) {
-                    Text("PAIR CODE")
-                        .font(.system(size: 9, weight: .semibold))
-                        .foregroundStyle(.tertiary)
-                    Text(state.companionServer.pairingToken)
-                        .font(.system(size: 13, weight: .bold, design: .monospaced))
-                        .foregroundStyle(Color.accentColor)
-                }
-            }
-            .padding(10)
-            .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-
-            VStack(alignment: .leading, spacing: 4) {
-                Label("No Developer Options & no USB cable required.", systemImage: "checkmark.seal.fill")
-                    .font(.system(size: 10.5, weight: .medium))
-                    .foregroundStyle(.green.opacity(0.9))
-                Text("Install android-companion APK on your Android phone, connect to the same Wi-Fi (or phone Hotspot), and tap Start Mirroring.")
-                    .font(.system(size: 10.5))
+            // Clear status line
+            HStack(spacing: 6) {
+                Image(systemName: "checkmark.shield")
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(.green)
+                Text("No cable & no Developer Options needed.")
+                    .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
+                Spacer()
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 2)
         }
-        .padding(14)
-        .background(Color.white.opacity(0.045), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
-        )
     }
 
-    // MARK: - Environment Status
+    private func stepRow(_ num: String, _ text: String) -> some View {
+        HStack(alignment: .top, spacing: 8) {
+            Text(num)
+                .font(.system(size: 10, weight: .bold))
+                .foregroundStyle(.white)
+                .frame(width: 18, height: 18)
+                .background(Color.accentColor.opacity(0.85), in: Circle())
+            Text(text)
+                .font(.system(size: 11.5))
+                .foregroundStyle(.primary.opacity(0.9))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
 
-    private var environmentCard: some View {
-        HStack(spacing: 10) {
-            statusPill(
-                title: "ADB",
-                ok: state.adbPath != nil,
-                detail: state.adbPath != nil ? "Ready" : "Missing"
-            )
-            statusPill(
-                title: "scrcpy",
-                ok: state.scrcpyServerPath != nil,
-                detail: state.scrcpyServerPath != nil ? "v\(state.scrcpyServerVersion)" : "Missing"
-            )
+    // MARK: - Pro Mode (ADB)
+
+    private var environmentRow: some View {
+        HStack(spacing: 8) {
+            statusPill(title: "ADB", ok: state.adbPath != nil, detail: state.adbPath != nil ? "Ready" : "Missing")
+            statusPill(title: "scrcpy", ok: state.scrcpyServerPath != nil, detail: state.scrcpyServerPath != nil ? "v\(state.scrcpyServerVersion)" : "Missing")
             Spacer()
             Button {
                 state.refreshEnvironment()
@@ -239,43 +269,37 @@ public struct OnboardingView: View {
                     .background(Color.white.opacity(0.06), in: Circle())
             }
             .buttonStyle(.plain)
-            .help("Refresh ADB, mDNS & Devices")
+            .help("Refresh devices")
         }
-        .padding(10)
+        .padding(9)
         .background(Color.white.opacity(0.045), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.07), lineWidth: 1)
-        )
     }
 
     private func statusPill(title: String, ok: Bool, detail: String) -> some View {
-        HStack(spacing: 6) {
+        HStack(spacing: 5) {
             Circle()
                 .fill(ok ? Color.green : Color.orange)
-                .frame(width: 7, height: 7)
+                .frame(width: 6.5, height: 6.5)
             Text(title)
-                .font(.system(size: 11, weight: .medium))
+                .font(.system(size: 11, weight: .semibold))
             Text(detail)
-                .font(.system(size: 10))
+                .font(.system(size: 10.5))
                 .foregroundStyle(.secondary)
         }
         .padding(.horizontal, 8)
-        .padding(.vertical, 5)
+        .padding(.vertical, 4)
         .background(Color.white.opacity(0.05), in: Capsule())
     }
-
-    // MARK: - Detected Devices
 
     private var devicesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Text("DEVICES")
-                    .font(.system(size: 10, weight: .semibold))
+                    .font(.system(size: 10, weight: .bold))
                     .tracking(0.8)
                     .foregroundStyle(.secondary)
                 Spacer()
-                Text("\(state.devices.count) detected")
+                Text("\(state.devices.count) found")
                     .font(.system(size: 10))
                     .foregroundStyle(.tertiary)
             }
@@ -284,49 +308,36 @@ public struct OnboardingView: View {
                 HStack(alignment: .top, spacing: 8) {
                     Image(systemName: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
-                        .font(.system(size: 12))
+                        .font(.system(size: 11.5))
                     Text(error)
                         .font(.system(size: 11))
-                        .foregroundStyle(.primary.opacity(0.9))
                         .fixedSize(horizontal: false, vertical: true)
                     Spacer()
-                    Button {
-                        state.lastError = nil
-                    } label: {
-                        Image(systemName: "xmark")
-                            .font(.system(size: 10))
-                            .foregroundStyle(.secondary)
+                    Button { state.lastError = nil } label: {
+                        Image(systemName: "xmark").font(.system(size: 10)).foregroundStyle(.secondary)
                     }
                     .buttonStyle(.plain)
                 }
                 .padding(10)
                 .background(Color.orange.opacity(0.14), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .strokeBorder(Color.orange.opacity(0.3), lineWidth: 1)
-                )
             }
 
             if state.devices.isEmpty {
-                VStack(spacing: 8) {
-                    Image(systemName: "wifi.circle")
-                        .font(.system(size: 24))
+                VStack(spacing: 6) {
+                    Image(systemName: "cable.connector.horizontal")
+                        .font(.system(size: 20))
                         .foregroundStyle(.secondary)
-                    Text("Waiting for Android device nearby...")
-                        .font(.system(size: 12, weight: .medium))
-                    Text("Pair once over Wi-Fi (Android 11+) for automatic cable-free mirroring, or plug in via USB.")
+                    Text("No USB or Wireless ADB device")
+                        .font(.system(size: 12, weight: .semibold))
+                    Text("Plug in via USB with USB Debugging enabled, or pair over Wi-Fi below.")
                         .font(.system(size: 11))
                         .foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
-                .padding(.vertical, 18)
+                .padding(.vertical, 20)
                 .padding(.horizontal, 14)
-                .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 12, style: .continuous)
-                        .strokeBorder(Color.white.opacity(0.06), lineWidth: 1)
-                )
+                .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             } else {
                 VStack(spacing: 8) {
                     ForEach(state.devices) { device in
@@ -342,73 +353,59 @@ public struct OnboardingView: View {
         let formFactor = profile?.formFactor(forVideoSize: CGSize(width: profile?.physicalWidth ?? 0, height: profile?.physicalHeight ?? 0))
         let displayTitle = profile?.marketName ?? device.displayName
 
-        return VStack(alignment: .leading, spacing: 7) {
+        return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 10) {
-                Image(systemName: iconName(for: device, formFactor: formFactor))
+                Image(systemName: formFactor == .foldableInner || formFactor == .foldableCover ? "rectangle.split.2x1" : (device.isWireless ? "wifi" : "iphone"))
                     .font(.system(size: 14, weight: .medium))
                     .foregroundStyle(device.state == .device ? Color.accentColor : .orange)
-                    .frame(width: 28, height: 28)
+                    .frame(width: 30, height: 30)
                     .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
 
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(spacing: 5) {
                         Text(displayTitle)
-                            .font(.system(size: 12, weight: .semibold))
+                            .font(.system(size: 12.5, weight: .semibold))
                             .lineLimit(1)
                         Text(device.connectionBadge)
                             .font(.system(size: 9, weight: .semibold))
                             .padding(.horizontal, 5)
                             .padding(.vertical, 1.5)
-                            .background(Color.white.opacity(0.09), in: Capsule())
-                        if let ff = formFactor, ff != .standardPhone {
-                            Text(ff.displayLabel)
-                                .font(.system(size: 9, weight: .semibold))
-                                .foregroundStyle(Color.accentColor)
-                                .padding(.horizontal, 5)
-                                .padding(.vertical, 1.5)
-                                .background(Color.accentColor.opacity(0.16), in: Capsule())
-                        }
+                            .background(Color.white.opacity(0.1), in: Capsule())
                     }
-
                     if let profile {
                         Text("\(profile.physicalWidth)×\(profile.physicalHeight) • \(profile.densityDPI) dpi")
                             .font(.system(size: 10, design: .monospaced))
                             .foregroundStyle(.secondary)
-                            .lineLimit(1)
                     } else {
                         Text(device.serial)
                             .font(.system(size: 10, design: .monospaced))
                             .foregroundStyle(.secondary)
-                            .lineLimit(1)
                     }
                 }
 
                 Spacer()
 
                 if device.state == .device {
-                    HStack(spacing: 5) {
-                        if !device.isWireless {
-                            Button {
-                                Task { await state.switchUSBToWireless(device: device) }
-                            } label: {
-                                if state.switchingWirelessSerial == device.serial {
-                                    ProgressView().controlSize(.mini)
-                                } else {
-                                    Image(systemName: "wifi")
-                                        .font(.system(size: 11, weight: .semibold))
-                                }
+                    if !device.isWireless {
+                        Button {
+                            Task { await state.switchUSBToWireless(device: device) }
+                        } label: {
+                            if state.switchingWirelessSerial == device.serial {
+                                ProgressView().controlSize(.mini)
+                            } else {
+                                Image(systemName: "wifi").font(.system(size: 11, weight: .semibold))
                             }
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
-                            .help("Switch to Wi-Fi (unplug USB after)")
                         }
-
-                        Button("Mirror") {
-                            state.connect(to: device, displayId: 0)
-                        }
-                        .buttonStyle(.borderedProminent)
+                        .buttonStyle(.bordered)
                         .controlSize(.small)
+                        .help("Switch to Wi-Fi")
                     }
+
+                    Button("Mirror") {
+                        state.connect(to: device, displayId: 0)
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.small)
                 } else {
                     Text(device.state.displayLabel)
                         .font(.system(size: 10, weight: .semibold))
@@ -419,14 +416,10 @@ public struct OnboardingView: View {
                 }
             }
 
-            // Multi-display picker for Foldables (Cover / Main) or dual-screen devices
             if device.state == .device, let displays = profile?.displays, displays.count > 1 {
                 HStack(spacing: 6) {
-                    Text("Screens:")
-                        .font(.system(size: 10))
-                        .foregroundStyle(.secondary)
                     ForEach(displays) { disp in
-                        Button("\(disp.roleLabel) (\(disp.width)×\(disp.height))") {
+                        Button("\(disp.roleLabel)") {
                             state.connect(to: device, displayId: disp.id)
                         }
                         .buttonStyle(.bordered)
@@ -439,131 +432,53 @@ public struct OnboardingView: View {
                 Text(guidance)
                     .font(.system(size: 10.5))
                     .foregroundStyle(.orange.opacity(0.95))
-                    .fixedSize(horizontal: false, vertical: true)
             }
         }
-        .padding(10)
-        .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
-        )
+        .padding(11)
+        .background(Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.white.opacity(0.08), lineWidth: 1))
     }
-
-    private func iconName(for device: ADBDevice, formFactor: DeviceFormFactor?) -> String {
-        switch formFactor {
-        case .foldableInner, .foldableCover:
-            return "rectangle.split.2x1"
-        case .tablet:
-            return "ipad"
-        default:
-            return device.isWireless ? "wifi" : "iphone"
-        }
-    }
-
-    // MARK: - Nearby Wi-Fi (mDNS) & Wireless Pairing (Zero-Cable)
 
     private var nearbyWirelessSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack {
-                Text("NEARBY WI-FI & PAIRING (NO CABLE)")
-                    .font(.system(size: 10, weight: .semibold))
+                Text("WI-FI ADB")
+                    .font(.system(size: 10, weight: .bold))
                     .tracking(0.8)
                     .foregroundStyle(.secondary)
                 Spacer()
                 Button(showPairingForm ? "Hide Pair" : "Pair Code") {
-                    withAnimation(.easeInOut(duration: 0.16)) {
-                        showPairingForm.toggle()
-                    }
+                    withAnimation(.easeInOut(duration: 0.16)) { showPairingForm.toggle() }
                 }
                 .buttonStyle(.plain)
                 .font(.system(size: 10.5, weight: .semibold))
                 .foregroundStyle(Color.accentColor)
             }
 
-            // Auto-discovered mDNS services
-            if !state.nearbyServices.isEmpty {
-                VStack(spacing: 6) {
-                    ForEach(state.nearbyServices) { svc in
-                        HStack(spacing: 8) {
-                            Image(systemName: svc.kind == .tlsPairing ? "key.radiowaves.forward" : "dot.radiowaves.left.and.right")
-                                .font(.system(size: 11))
-                                .foregroundStyle(svc.kind == .tlsPairing ? .orange : .green)
-                            VStack(alignment: .leading, spacing: 1) {
-                                Text(svc.kind == .tlsPairing ? "Ready to Pair" : "Nearby Android")
-                                    .font(.system(size: 11, weight: .semibold))
-                                Text(svc.address)
-                                    .font(.system(size: 10, design: .monospaced))
-                                    .foregroundStyle(.secondary)
-                            }
-                            Spacer()
-                            if svc.kind == .tlsPairing {
-                                Button("Pair") {
-                                    state.pairingAddressInput = svc.address
-                                    withAnimation { showPairingForm = true }
-                                }
-                                .buttonStyle(.borderedProminent)
-                                .controlSize(.mini)
-                            } else {
-                                Button("Connect") {
-                                    Task { await state.connectWirelessDevice(address: svc.address) }
-                                }
-                                .buttonStyle(.bordered)
-                                .controlSize(.mini)
-                            }
-                        }
-                        .padding(8)
-                        .background(Color.white.opacity(0.045), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-                    }
-                }
-            }
-
-            // Android 11+ Wireless Pairing Form (IP:Port + 6-digit Pairing Code)
             if showPairingForm {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text("Open Android Settings -> Developer Options -> Wireless Debugging -> Pair device with pairing code")
-                        .font(.system(size: 10))
-                        .foregroundStyle(.secondary)
-                    HStack(spacing: 6) {
-                        TextField("IP:PairPort", text: $state.pairingAddressInput)
-                            .textFieldStyle(.plain)
-                            .font(.system(size: 11, design: .monospaced))
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 6)
-                            .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-
-                        TextField("6-digit code", text: $state.pairingCodeInput)
-                            .textFieldStyle(.plain)
-                            .font(.system(size: 11, design: .monospaced))
-                            .frame(width: 88)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 6)
-                            .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-
-                        Button {
-                            Task { await state.pairWirelessDevice() }
-                        } label: {
-                            if state.isPairingWireless {
-                                ProgressView().controlSize(.mini)
-                            } else {
-                                Text("Pair")
-                                    .font(.system(size: 11, weight: .semibold))
-                            }
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.small)
-                        .disabled(state.pairingAddressInput.isEmpty || state.pairingCodeInput.isEmpty || state.isPairingWireless)
+                HStack(spacing: 6) {
+                    TextField("IP:PairPort", text: $state.pairingAddressInput)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 11, design: .monospaced))
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 6)
+                        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    TextField("Code", text: $state.pairingCodeInput)
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 11, design: .monospaced))
+                        .frame(width: 72)
+                        .padding(.horizontal, 8)
+                        .padding(.vertical, 6)
+                        .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                    Button("Pair") {
+                        Task { await state.pairWirelessDevice() }
                     }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.small)
+                    .disabled(state.pairingAddressInput.isEmpty || state.pairingCodeInput.isEmpty || state.isPairingWireless)
                 }
-                .padding(9)
-                .background(Color.accentColor.opacity(0.10), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .strokeBorder(Color.accentColor.opacity(0.25), lineWidth: 1)
-                )
             }
 
-            // Direct IP:Port connect
             HStack(spacing: 8) {
                 TextField("192.168.1.50:5555", text: $state.wirelessAddressInput)
                     .textFieldStyle(.plain)
@@ -571,117 +486,46 @@ public struct OnboardingView: View {
                     .padding(.horizontal, 10)
                     .padding(.vertical, 7)
                     .background(Color.white.opacity(0.06), in: RoundedRectangle(cornerRadius: 9, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 9, style: .continuous)
-                            .strokeBorder(Color.white.opacity(0.09), lineWidth: 1)
-                    )
-                    .onSubmit {
-                        Task { await state.connectWirelessDevice() }
-                    }
+                    .onSubmit { Task { await state.connectWirelessDevice() } }
 
-                Button {
+                Button("Connect") {
                     Task { await state.connectWirelessDevice() }
-                } label: {
-                    if state.isConnectingWireless {
-                        ProgressView().controlSize(.small)
-                    } else {
-                        Text("Connect")
-                            .font(.system(size: 11, weight: .semibold))
-                    }
                 }
                 .buttonStyle(.bordered)
-                .controlSize(.regular)
                 .disabled(state.wirelessAddressInput.trimmingCharacters(in: .whitespaces).isEmpty || state.isConnectingWireless)
             }
-        }
-    }
-
-    // MARK: - Guide
-
-    private var collapsibleGuide: some View {
-        DisclosureGroup(isExpanded: $showGuide) {
-            VStack(alignment: .leading, spacing: 6) {
-                guideStep("1", "Android 11+ (No Cable): Enable Wireless Debugging -> Pair with pairing code once. Next time RemotHP auto-detects & connects over Wi-Fi/Hotspot.")
-                guideStep("2", "Foldables (Galaxy Z Fold 4/5/6): Fold or unfold anytime to auto-adapt screen ratio, or use the Cover/Main screen switcher.")
-                guideStep("3", "1:1 Scale: Toggle Fit / 1:1 Real Size / 1:1 Pixel from the hover control bar or Cmd+1.")
-                guideStep("4", "Move Window: Drag the top hover pill, drag the thin bezel, or hold Option + Drag anywhere.")
-            }
-            .padding(.top, 6)
-        } label: {
-            Label("Quick Guide (Wireless, Foldables & 1:1 Scale)", systemImage: "questionmark.circle")
-                .font(.system(size: 11.5, weight: .medium))
-                .foregroundStyle(.secondary)
-        }
-        .padding(10)
-        .background(Color.white.opacity(0.035), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
-    }
-
-    private func guideStep(_ num: String, _ text: String) -> some View {
-        HStack(alignment: .top, spacing: 7) {
-            Text(num)
-                .font(.system(size: 10, weight: .bold))
-                .frame(width: 16, height: 16)
-                .background(Color.accentColor.opacity(0.25), in: Circle())
-            Text(text)
-                .font(.system(size: 11))
-                .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
     // MARK: - Settings
 
     private var settingsSection: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text("DISPLAY, SCALE & PATHS")
-                .font(.system(size: 10, weight: .semibold))
+        VStack(alignment: .leading, spacing: 10) {
+            Text("PREFERENCES")
+                .font(.system(size: 10, weight: .bold))
                 .tracking(0.8)
                 .foregroundStyle(.secondary)
 
-            Picker("Window Scale", selection: $state.scaleMode) {
+            Picker("Scale", selection: $state.scaleMode) {
                 ForEach(WindowScaleMode.allCases, id: \.self) { mode in
                     Text(mode.shortLabel).tag(mode)
                 }
             }
             .pickerStyle(.segmented)
-            .font(.system(size: 11))
 
-            Picker("Video Codec", selection: $state.selectedCodec) {
-                Text("H.264 (Low Latency)").tag(ScrcpyVideoCodec.h264)
-                Text("H.265 / HEVC").tag(ScrcpyVideoCodec.h265)
+            Picker("Codec", selection: $state.selectedCodec) {
+                Text("H.264").tag(ScrcpyVideoCodec.h264)
+                Text("H.265").tag(ScrcpyVideoCodec.h265)
             }
             .pickerStyle(.segmented)
-            .font(.system(size: 11))
 
-            Toggle("Thin Phone Bezel", isOn: $state.showBezel)
-                .font(.system(size: 11.5))
-            Toggle("Auto-Connect Nearby Wi-Fi (mDNS)", isOn: $state.autoConnectNearbyWiFi)
-                .font(.system(size: 11.5))
-            Toggle("Auto-Mirror When 1 Device Connects", isOn: $state.autoMirrorSingleDevice)
-                .font(.system(size: 11.5))
-            Toggle("Auto-Reconnect on Drop", isOn: $state.autoReconnect)
-                .font(.system(size: 11.5))
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text("ADB Path (optional)")
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(.secondary)
-                TextField(state.adbPath ?? "/opt/homebrew/bin/adb", text: $state.customADBPath)
-                    .textFieldStyle(.roundedBorder)
-                    .font(.system(size: 11, design: .monospaced))
-            }
-
-            VStack(alignment: .leading, spacing: 4) {
-                Text("scrcpy-server Path (optional)")
-                    .font(.system(size: 10.5))
-                    .foregroundStyle(.secondary)
-                TextField(state.scrcpyServerPath ?? "Bundled scrcpy-server-v3.1", text: $state.customScrcpyServerPath)
-                    .textFieldStyle(.roundedBorder)
-                    .font(.system(size: 11, design: .monospaced))
-            }
+            Toggle("Thin Phone Bezel", isOn: $state.showBezel).font(.system(size: 11.5))
+            Toggle("Auto-Connect Nearby Wi-Fi", isOn: $state.autoConnectNearbyWiFi).font(.system(size: 11.5))
+            Toggle("Auto-Mirror Single Device", isOn: $state.autoMirrorSingleDevice).font(.system(size: 11.5))
+            Toggle("Auto-Reconnect", isOn: $state.autoReconnect).font(.system(size: 11.5))
         }
-        .padding(10)
-        .background(Color.white.opacity(0.045), in: RoundedRectangle(cornerRadius: 11, style: .continuous))
+        .padding(12)
+        .background(Color.white.opacity(0.045), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
     }
 
     // MARK: - Footer
@@ -693,11 +537,12 @@ public struct OnboardingView: View {
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
             Spacer()
-            Text("Zero-Install ADB")
+            Text("AISemut.org")
                 .font(.system(size: 10, weight: .medium))
                 .foregroundStyle(.tertiary)
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 9)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 10)
+        .background(Color.white.opacity(0.02))
     }
 }

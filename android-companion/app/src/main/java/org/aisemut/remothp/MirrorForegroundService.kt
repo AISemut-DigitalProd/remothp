@@ -14,7 +14,11 @@ import android.media.MediaFormat
 import android.media.projection.MediaProjection
 import android.media.projection.MediaProjectionManager
 import android.os.Build
+import android.os.Bundle
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
+import android.util.Log
 import android.view.Surface
 import org.json.JSONObject
 import java.io.BufferedInputStream
@@ -166,6 +170,16 @@ class MirrorForegroundService : Service() {
             mediaCodec = codec
             inputSurface = surface
 
+            // REQUIRED on Android 14+ (API 34+): register MediaProjection.Callback BEFORE createVirtualDisplay
+            val callbackHandler = Handler(Looper.getMainLooper())
+            projection.registerCallback(object : MediaProjection.Callback() {
+                override fun onStop() {
+                    stopped.set(true)
+                    cleanup()
+                    stopSelf()
+                }
+            }, callbackHandler)
+
             virtualDisplay = projection.createVirtualDisplay(
                 "RemotHP",
                 encWidth,
@@ -174,10 +188,19 @@ class MirrorForegroundService : Service() {
                 DisplayManager.VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR,
                 surface,
                 null,
-                null
+                callbackHandler
             )
 
+            // Request an immediate sync/keyframe so macOS displays the screen right away
+            try {
+                val params = Bundle().apply {
+                    putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
+                }
+                codec.setParameters(params)
+            } catch (_: Exception) {}
+
             // 4. Drain encoded Annex-B H.264 frames and stream to Mac
+            var sentFrames = 0
             val bufferInfo = MediaCodec.BufferInfo()
             while (!stopped.get()) {
                 val outIndex = codec.dequeueOutputBuffer(bufferInfo, 10_000)
@@ -200,11 +223,20 @@ class MirrorForegroundService : Service() {
                         outStream.writeInt(bytes.size)
                         outStream.write(bytes)
                         outStream.flush()
+                        sentFrames++
                     }
                     codec.releaseOutputBuffer(outIndex, false)
+                } else if (sentFrames < 3) {
+                    try {
+                        val params = Bundle().apply {
+                            putInt(MediaCodec.PARAMETER_KEY_REQUEST_SYNC_FRAME, 0)
+                        }
+                        codec.setParameters(params)
+                    } catch (_: Exception) {}
                 }
             }
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            Log.e("RemotHP", "Mirror stream loop failed", e)
         } finally {
             stopped.set(true)
             isRunning = false

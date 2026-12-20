@@ -5,6 +5,7 @@ import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Handler
 import android.os.Looper
+import java.net.Inet4Address
 
 data class DiscoveredMac(
     val name: String,
@@ -43,7 +44,10 @@ class NsdDiscoveryManager(
                     override fun onResolveFailed(serviceInfo: NsdServiceInfo, errorCode: Int) {}
                     override fun onServiceResolved(resolved: NsdServiceInfo) {
                         @Suppress("DEPRECATION")
-                        val ip = resolved.host?.hostAddress ?: return
+                        val addr = resolved.host ?: return
+                        // Ignore IPv6 link-local addresses which break Socket.connect without scope
+                        if (addr !is Inet4Address && addr.isLinkLocalAddress) return
+                        val ip = addr.hostAddress ?: return
                         val mac = DiscoveredMac(
                             name = resolved.serviceName,
                             host = ip,

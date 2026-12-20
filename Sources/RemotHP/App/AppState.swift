@@ -562,6 +562,13 @@ extension AppState: CompanionServerDelegate {
         }
     }
 
+    nonisolated public func companionServer(_ server: CompanionServer, didUpdateStatus message: String) {
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            self.statusMessage = message
+        }
+    }
+
     nonisolated public func companionServer(_ server: CompanionServer, didAcceptHandshake meta: CompanionProtocol.HandshakeMeta) {
         let codec = ScrcpyVideoCodec(rawValue: meta.codec.lowercased()) ?? .h264
         let initialSize = CGSize(width: meta.width, height: meta.height)

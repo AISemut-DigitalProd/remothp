@@ -39,9 +39,9 @@ public final class VideoDecoder: @unchecked Sendable {
             self.waitingForKeyFrame = true
             self.lastDimensions = initialSize
 
-            DispatchQueue.main.async {
-                self.displayLayer.sampleBufferRenderer.flush(removingDisplayedImage: true)
-                if initialSize.width > 0, initialSize.height > 0 {
+            self.displayLayer.sampleBufferRenderer.flush(removingDisplayedImage: true)
+            if initialSize.width > 0, initialSize.height > 0 {
+                DispatchQueue.main.async {
                     self.onVideoSizeChanged?(initialSize)
                 }
             }
@@ -58,9 +58,7 @@ public final class VideoDecoder: @unchecked Sendable {
             self.cachedPPS.removeAll()
             self.waitingForKeyFrame = true
             self.lastDimensions = .zero
-            DispatchQueue.main.async {
-                self.displayLayer.sampleBufferRenderer.flush(removingDisplayedImage: true)
-            }
+            self.displayLayer.sampleBufferRenderer.flush(removingDisplayedImage: true)
         }
     }
 
@@ -75,41 +73,51 @@ public final class VideoDecoder: @unchecked Sendable {
         let nalUnits = AnnexBParser.splitNALUnits(packet.payload)
         guard !nalUnits.isEmpty else { return }
 
-        // Handle config packet (SPS/PPS or VPS/SPS/PPS) or inline parameter sets
-        if packet.isConfig || formatDescription == nil {
-            updateFormatDescriptionIfPossible(from: nalUnits)
-            if packet.isConfig {
-                return
-            }
-        } else if packet.isKeyFrame {
-            // Some encoders prepend updated SPS/PPS before an IDR frame
+        let detectedKeyFrame = packet.isKeyFrame || containsIDR(nalUnits)
+
+        // Always inspect parameter sets when flagged config, not initialized yet, or on keyframes
+        if packet.isConfig || formatDescription == nil || detectedKeyFrame {
             updateFormatDescriptionIfPossible(from: nalUnits)
         }
 
         guard let formatDesc = formatDescription else { return }
 
+        let vclUnits = AnnexBParser.filterVCLUnits(nalUnits, codec: codec)
+        guard !vclUnits.isEmpty else { return }
+
         if waitingForKeyFrame {
-            if packet.isKeyFrame {
+            if detectedKeyFrame {
                 waitingForKeyFrame = false
             } else {
                 return
             }
         }
 
-        let vclUnits = AnnexBParser.filterVCLUnits(nalUnits, codec: codec)
-        guard !vclUnits.isEmpty else { return }
-
         let avccData = AnnexBParser.packLengthPrefixed(vclUnits)
         guard let sampleBuffer = createSampleBuffer(
             avccData: avccData,
             formatDescription: formatDesc,
             ptsMicroseconds: packet.ptsMicroseconds,
-            isKeyFrame: packet.isKeyFrame
+            isKeyFrame: detectedKeyFrame
         ) else {
             return
         }
 
-        enqueueSampleBuffer(sampleBuffer)
+        enqueueSampleBuffer(sampleBuffer, isKeyFrame: detectedKeyFrame)
+    }
+
+    private func containsIDR(_ nalUnits: [Data]) -> Bool {
+        for nal in nalUnits {
+            guard let first = nal.first else { continue }
+            switch codec {
+            case .h264:
+                if (first & 0x1F) == 5 { return true } // IDR slice
+            case .h265:
+                let t = (first >> 1) & 0x3F
+                if t == 19 || t == 20 { return true } // IDR_W_RADL / IDR_N_LP
+            }
+        }
+        return false
     }
 
     private func updateFormatDescriptionIfPossible(from nalUnits: [Data]) {
@@ -259,14 +267,14 @@ public final class VideoDecoder: @unchecked Sendable {
         return sampleBuffer
     }
 
-    private func enqueueSampleBuffer(_ sampleBuffer: CMSampleBuffer) {
+    private func enqueueSampleBuffer(_ sampleBuffer: CMSampleBuffer, isKeyFrame: Bool) {
         let renderer = displayLayer.sampleBufferRenderer
         if renderer.status == .failed {
             renderer.flush(removingDisplayedImage: false)
             waitingForKeyFrame = true
             return
         }
-        if renderer.isReadyForMoreMediaData {
+        if isKeyFrame || renderer.isReadyForMoreMediaData {
             renderer.enqueue(sampleBuffer)
         }
     }

@@ -6,6 +6,7 @@ import Darwin
 
 public protocol CompanionServerDelegate: AnyObject {
     func companionServer(_ server: CompanionServer, didUpdateListeningState port: UInt16?, hostIP: String?)
+    func companionServer(_ server: CompanionServer, didUpdateStatus message: String)
     func companionServer(_ server: CompanionServer, didAcceptHandshake meta: CompanionProtocol.HandshakeMeta)
     func companionServer(_ server: CompanionServer, didReceiveVideoPacket packet: ScrcpyVideoPacket)
     func companionServer(_ server: CompanionServer, didReceiveClipboard text: String)
@@ -23,6 +24,7 @@ public final class CompanionServer: @unchecked Sendable {
     private let lock = NSLock()
     private var listener: NWListener?
     private var activeConnection: NWConnection?
+    private var readBuffer = Data()
     private var listeningPort: UInt16?
     private var localIP: String?
 
@@ -143,6 +145,7 @@ public final class CompanionServer: @unchecked Sendable {
     private func handleIncomingConnection(_ connection: NWConnection) {
         activeConnection?.cancel()
         activeConnection = connection
+        readBuffer.removeAll(keepingCapacity: true)
 
         connection.stateUpdateHandler = { [weak self] state in
             guard let self else { return }
@@ -193,6 +196,10 @@ public final class CompanionServer: @unchecked Sendable {
 
                 // Verify pairing token (case-insensitive)
                 guard meta.token.uppercased() == self.pairingToken.uppercased() else {
+                    self.delegate?.companionServer(
+                        self,
+                        didUpdateStatus: "Rejected \(meta.deviceName): wrong Pair Code (\(meta.token.uppercased()))"
+                    )
                     connection.send(content: Data([0x00]), completion: .contentProcessed { _ in
                         connection.cancel()
                     })
@@ -200,6 +207,7 @@ public final class CompanionServer: @unchecked Sendable {
                 }
 
                 // Acknowledge handshake OK (0x01)
+                self.delegate?.companionServer(self, didUpdateStatus: "Connected to \(meta.deviceName), waiting for video...")
                 connection.send(content: Data([0x01]), completion: .idempotent)
                 self.delegate?.companionServer(self, didAcceptHandshake: meta)
                 self.readNextPacket(on: connection)
@@ -273,18 +281,46 @@ public final class CompanionServer: @unchecked Sendable {
         }
     }
 
+    /// Reliable chunked TCP reader backed by `readBuffer` so large H.264 IDR keyframes (>64 KB) never stall or truncate.
     private func receiveExact(_ length: Int, on connection: NWConnection, completion: @escaping (Data?) -> Void) {
-        if length == 0 {
+        guard length > 0 else {
             completion(Data())
             return
         }
-        connection.receive(minimumIncompleteLength: length, maximumLength: length) { data, _, isComplete, error in
-            if let data, data.count == length, error == nil {
-                completion(data)
+        guard self.activeConnection === connection else {
+            completion(nil)
+            return
+        }
+
+        if readBuffer.count >= length {
+            let start = readBuffer.startIndex
+            let end = readBuffer.index(start, offsetBy: length)
+            let chunk = Data(readBuffer[start..<end])
+            readBuffer.removeSubrange(start..<end)
+            completion(chunk)
+            return
+        }
+
+        let needed = length - readBuffer.count
+        let maxChunk = min(max(needed, 4096), 256 * 1024)
+        connection.receive(minimumIncompleteLength: 1, maximumLength: maxChunk) { [weak self] data, _, isComplete, error in
+            guard let self else {
+                completion(nil)
+                return
+            }
+            if let data, !data.isEmpty {
+                self.readBuffer.append(data)
+            }
+            if self.readBuffer.count >= length {
+                let start = self.readBuffer.startIndex
+                let end = self.readBuffer.index(start, offsetBy: length)
+                let chunk = Data(self.readBuffer[start..<end])
+                self.readBuffer.removeSubrange(start..<end)
+                completion(chunk)
             } else if isComplete || error != nil {
                 completion(nil)
             } else {
-                completion(nil)
+                self.receiveExact(length, on: connection, completion: completion)
             }
         }
     }
