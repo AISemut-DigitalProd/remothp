@@ -1,11 +1,13 @@
 package org.aisemut.remothp
 
+import android.app.Activity
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.Service
 import android.content.Context
 import android.content.Intent
+import android.content.pm.ServiceInfo
 import android.hardware.display.DisplayManager
 import android.hardware.display.VirtualDisplay
 import android.media.MediaCodec
@@ -47,6 +49,9 @@ class MirrorForegroundService : Service() {
 
         @Volatile
         var isRunning: Boolean = false
+
+        @Volatile
+        var lastStatus: String = "Idle"
     }
 
     private val stopped = AtomicBoolean(false)
@@ -60,18 +65,23 @@ class MirrorForegroundService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        startForeground(NOTIF_ID, buildNotification())
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIF_ID, buildNotification(), ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION)
+        } else {
+            startForeground(NOTIF_ID, buildNotification())
+        }
         isRunning = true
         stopped.set(false)
 
-        val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, -1) ?: -1
+        val resultCode = intent?.getIntExtra(EXTRA_RESULT_CODE, Activity.RESULT_CANCELED) ?: Activity.RESULT_CANCELED
         @Suppress("DEPRECATION")
         val resultData = intent?.getParcelableExtra<Intent>(EXTRA_RESULT_DATA)
         val host = intent?.getStringExtra(EXTRA_HOST) ?: ""
         val port = intent?.getIntExtra(EXTRA_PORT, 27190) ?: 27190
         val token = intent?.getStringExtra(EXTRA_TOKEN) ?: ""
 
-        if (resultCode == -1 || resultData == null || host.isEmpty() || token.isEmpty()) {
+        if (resultCode != Activity.RESULT_OK || resultData == null || host.isEmpty() || token.isEmpty()) {
+            lastStatus = "Invalid parameters (missing host, code, or screen permission)."
             stopSelf()
             return START_NOT_STICKY
         }
@@ -79,10 +89,12 @@ class MirrorForegroundService : Service() {
         val mpm = getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
         val projection = mpm.getMediaProjection(resultCode, resultData)
         if (projection == null) {
+            lastStatus = "Failed to obtain MediaProjection."
             stopSelf()
             return START_NOT_STICKY
         }
         mediaProjection = projection
+        lastStatus = "Connecting to $host:$port..."
 
         workerThread = Thread {
             runStreamLoop(projection, host, port, token)
@@ -140,8 +152,10 @@ class MirrorForegroundService : Service() {
             // Wait for 1-byte OK ack (0x01)
             val ack = inStream.readByte().toInt()
             if (ack != 1) {
+                lastStatus = "Mac rejected Pair Code. Check code on Mac."
                 throw IllegalStateException("Mac rejected pairing code.")
             }
+            lastStatus = "Streaming to $host:$port"
 
             // 2. Start control reader thread (Mac -> Android AccessibilityService)
             Thread {
@@ -237,6 +251,7 @@ class MirrorForegroundService : Service() {
             }
         } catch (e: Exception) {
             Log.e("RemotHP", "Mirror stream loop failed", e)
+            lastStatus = "Error: ${e.message ?: e.javaClass.simpleName}"
         } finally {
             stopped.set(true)
             isRunning = false
