@@ -1,0 +1,14 @@
+Target dependency graph (5 targets)
+Target 'AllIncludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'RemotHPTests-product' in project 'RemotHP'
+➜ Dependency on target 'RemotHPTests-product' in project 'RemotHP' via transitive dependency through 'RemotHPTests-test-runner'
+➜ Explicit dependency on target 'RemotHP-product' in project 'RemotHP'
+➜ Explicit dependency on target 'RemotHP_RemotHP' in project 'RemotHP'
+Target 'RemotHPTests-product' in project 'RemotHP'
+➜ Explicit dependency on target 'RemotHP-product' in project 'RemotHP'
+➜ Explicit dependency on target 'RemotHP' in project 'RemotHP'
+Target 'RemotHP' in project 'RemotHP'
+➜ Explicit dependency on target 'RemotHP_RemotHP' in project 'RemotHP'
+Target 'RemotHP-product' in project 'RemotHP'
+➜ Explicit dependency on target 'RemotHP_RemotHP' in project 'RemotHP'
+Target 'RemotHP_RemotHP' in project 'RemotHP' (no dependencies)

@@ -1,0 +1,29 @@
+{
+  "" : {
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests-primary.dia",
+    "emit-module-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests-primary-emit-module.dia",
+    "pch" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests-primary.swiftdeps"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/DerivedSources/test_entry_point.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/test_entry_point.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/test_entry_point.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/test_entry_point.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/test_entry_point.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/test_entry_point.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/test_entry_point.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/test_entry_point~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Tests/RemotHPTests/RemotHPTests.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHPTests-p.build/Objects-normal/arm64/RemotHPTests~partial.swiftmodule"
+  }
+}

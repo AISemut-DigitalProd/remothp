@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_description">Allows RemotHP on your Mac to tap, swipe, scroll, and type on this Android screen without Developer Options.</string>
+    <string name="app_name">RemotHP</string>
+</resources>

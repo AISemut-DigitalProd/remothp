@@ -1,0 +1,7 @@
+Target dependency graph (3 targets)
+Target 'AllExcludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'RemotHP-product' in project 'RemotHP'
+➜ Explicit dependency on target 'RemotHP_RemotHP' in project 'RemotHP'
+Target 'RemotHP-product' in project 'RemotHP'
+➜ Explicit dependency on target 'RemotHP_RemotHP' in project 'RemotHP'
+Target 'RemotHP_RemotHP' in project 'RemotHP' (no dependencies)

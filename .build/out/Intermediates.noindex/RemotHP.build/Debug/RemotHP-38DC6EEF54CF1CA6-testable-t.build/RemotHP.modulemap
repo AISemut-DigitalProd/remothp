@@ -1,0 +1,4 @@
+module RemotHP {
+header "RemotHP-Swift.h"
+export *
+}

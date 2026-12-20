@@ -1,0 +1,229 @@
+{
+  "" : {
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary.dia",
+    "emit-module-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary-emit-module.dia",
+    "pch" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary.swiftdeps"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/DerivedSources/resource_bundle_accessor.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ADB/ADBDevice.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBDevice.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBDevice.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBDevice.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBDevice.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBDevice.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBDevice.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBDevice.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBDevice~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ADB/ADBManager.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBManager.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBManager.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBManager.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBManager.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBManager.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBManager.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBManager.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ADBManager~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ADB/DeviceHardwareProfile.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/App/AppState.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AppState.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AppState.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AppState.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AppState.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AppState.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AppState.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AppState.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AppState~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/App/main.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/main.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/main.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/main.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/main.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/main.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/main.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/main.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/main~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/Companion/CompanionProtocol.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionProtocol.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionProtocol.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionProtocol.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionProtocol.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionProtocol.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionProtocol.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionProtocol.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionProtocol~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/Companion/CompanionServer.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionServer.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionServer.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionServer.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionServer.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionServer.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionServer.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionServer.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/CompanionServer~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/Decoder/AnnexBParser.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AnnexBParser.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AnnexBParser.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AnnexBParser.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AnnexBParser.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AnnexBParser.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AnnexBParser.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AnnexBParser.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AnnexBParser~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/Decoder/VideoDecoder.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDecoder.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDecoder.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDecoder.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDecoder.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDecoder.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDecoder.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDecoder.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDecoder~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/Input/AndroidKeycode.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/Input/InputHandler.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/InputHandler.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/InputHandler.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/InputHandler.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/InputHandler.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/InputHandler.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/InputHandler.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/InputHandler.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/InputHandler~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ScrcpyProtocol/ControlMessage.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ControlMessage.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ControlMessage.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ControlMessage.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ControlMessage.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ControlMessage.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ControlMessage.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ControlMessage.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ControlMessage~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ScrcpyProtocol/ScrcpyClient.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ScrcpyProtocol/ScrcpyConfig.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ScrcpyProtocol/ScrcpyProtocol.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ScrcpyProtocol/ScrcpySocket.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/UI/FloatingControlBar.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/UI/FramelessWindow.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FramelessWindow.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FramelessWindow.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FramelessWindow.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FramelessWindow.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FramelessWindow.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FramelessWindow.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FramelessWindow.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/FramelessWindow~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/UI/MirrorContentView.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/MirrorContentView.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/MirrorContentView.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/MirrorContentView.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/MirrorContentView.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/MirrorContentView.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/MirrorContentView.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/MirrorContentView.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/MirrorContentView~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/UI/OnboardingView.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/OnboardingView.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/OnboardingView.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/OnboardingView.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/OnboardingView.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/OnboardingView.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/OnboardingView.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/OnboardingView.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/OnboardingView~partial.swiftmodule"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/UI/VideoDisplayView.swift" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView.dia",
+    "index-unit-output-path" : "/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView.o",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView.swiftdeps",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Debug/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView~partial.swiftmodule"
+  }
+}

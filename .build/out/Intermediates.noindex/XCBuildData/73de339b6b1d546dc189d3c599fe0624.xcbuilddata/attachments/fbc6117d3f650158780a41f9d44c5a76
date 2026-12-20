@@ -1,0 +1,111 @@
+{
+  "" : {
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary.dia",
+    "emit-module-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary-emit-module.dia",
+    "pch" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary.swiftdeps"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/DerivedSources/resource_bundle_accessor.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/resource_bundle_accessor.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ADB/ADBDevice.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ADBDevice.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ADBDevice.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ADBDevice.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ADB/ADBManager.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ADBManager.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ADBManager.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ADBManager.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ADB/DeviceHardwareProfile.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/DeviceHardwareProfile.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/App/AppState.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/AppState.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/AppState.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/AppState.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/App/main.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/main.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/main.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/main.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/Decoder/AnnexBParser.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/AnnexBParser.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/AnnexBParser.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/AnnexBParser.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/Decoder/VideoDecoder.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/VideoDecoder.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/VideoDecoder.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/VideoDecoder.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/Input/AndroidKeycode.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/AndroidKeycode.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/Input/InputHandler.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/InputHandler.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/InputHandler.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/InputHandler.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ScrcpyProtocol/ControlMessage.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ControlMessage.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ControlMessage.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ControlMessage.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ScrcpyProtocol/ScrcpyClient.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpyClient.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ScrcpyProtocol/ScrcpyConfig.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpyConfig.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ScrcpyProtocol/ScrcpyProtocol.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpyProtocol.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/ScrcpyProtocol/ScrcpySocket.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/ScrcpySocket.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/UI/FloatingControlBar.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/FloatingControlBar.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/UI/FramelessWindow.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/FramelessWindow.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/FramelessWindow.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/FramelessWindow.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/UI/MirrorContentView.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/MirrorContentView.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/MirrorContentView.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/MirrorContentView.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/UI/OnboardingView.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/OnboardingView.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/OnboardingView.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/OnboardingView.o"
+  },
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/Sources/RemotHP/UI/VideoDisplayView.swift" : {
+    "index-unit-output-path" : "/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView.o",
+    "llvm-bc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView.bc",
+    "object" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/VideoDisplayView.o"
+  }
+}

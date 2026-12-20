@@ -1,0 +1,6 @@
+[
+    {
+        "merged": "org.aisemut.remothp.app-debug-32:/xml_accessibility_service_config.xml.flat",
+        "source": "org.aisemut.remothp.app-main-34:/xml/accessibility_service_config.xml"
+    }
+]

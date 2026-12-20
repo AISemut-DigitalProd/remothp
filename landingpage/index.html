@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RemotHP — Frameless Android Mirroring for macOS</title>
+  <meta name="description" content="Native macOS Android Mirroring inspired by Apple iPhone Mirroring. Frameless, 60 FPS VideoToolbox, 1:1 physical scale, Foldable dual-screen support, and cable-free Easy & Pro modes." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a href="#" class="nav-brand">
+        <img src="assets/icon.png" alt="RemotHP icon" />
+        <span>Remot<em>HP</em></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#experience">3D Experience</a>
+        <a href="#foldable">1:1 &amp; Foldables</a>
+        <a href="#modes">Easy &amp; Pro Modes</a>
+        <a href="#features">Features</a>
+        <a href="#architecture">Architecture</a>
+      </nav>
+      <a href="#download" class="nav-cta">Get RemotHP</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        Native macOS Swift • VideoToolbox H.264 / H.265
+      </div>
+      <h1>Android on your Mac.<br /><span class="accent">Effortlessly frameless.</span></h1>
+      <p class="hero-sub">
+        Control your Android phone directly from macOS with a borderless floating window,
+        60 FPS hardware decoding, 1:1 physical scaling, and cable-free wireless connection —
+        with or without Developer Options.
+      </p>
+      <div class="hero-actions">
+        <a href="#download" class="btn btn-primary">Download for macOS</a>
+        <a href="#modes" class="btn btn-secondary">Explore Easy &amp; Pro Modes</a>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-media-3d" id="hero3D">
+          <img src="assets/hero-showcase.png" alt="RemotHP floating frameless Android mirroring on MacBook Pro" />
+        </div>
+      </div>
+
+      <div class="hero-metrics reveal">
+        <div class="metric-item">
+          <strong>60 FPS</strong>
+          <span>VideoToolbox Hardware Decode</span>
+        </div>
+        <div class="metric-item">
+          <strong>1:1 Real</strong>
+          <span>Millimeter-Accurate Phone Scale</span>
+        </div>
+        <div class="metric-item">
+          <strong>0 Cable</strong>
+          <span>Bonjour mDNS &amp; QR Pairing</span>
+        </div>
+        <div class="metric-item">
+          <strong>Dual Screen</strong>
+          <span>Galaxy Z Fold Cover &amp; Main</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Apple-Style 3D Sticky Scroll Choreography -->
+  <section class="scroll-3d-section" id="experience">
+    <div class="scroll-3d-sticky">
+      <div class="container scroll-3d-grid">
+        <div class="scroll-3d-copy">
+          <div class="beat is-active" data-beat="0">
+            <span class="beat-tag">01 / Frameless Window</span>
+            <h2>Floats on your desktop like it belongs there.</h2>
+            <p>
+              No title bar. No clunky chrome. Just your Android screen with continuous rounded corners,
+              soft native drop shadow, and an auto-hiding glassmorphism control bar when you hover.
+            </p>
+            <div class="beat-progress">
+              <span class="beat-pill is-active"></span>
+              <span class="beat-pill"></span>
+              <span class="beat-pill"></span>
+            </div>
+          </div>
+
+          <div class="beat" data-beat="1">
+            <span class="beat-tag">02 / Foldable &amp; 1:1 Scale</span>
+            <h2>Unfolds in real time. Sized 1:1 to your hand.</h2>
+            <p>
+              Using your Mac's physical screen dimensions and Android DPI, RemotHP renders your phone
+              at true real-world size — and smoothly transitions when folding or unfolding Galaxy Z Fold devices.
+            </p>
+            <div class="beat-progress">
+              <span class="beat-pill"></span>
+              <span class="beat-pill is-active"></span>
+              <span class="beat-pill"></span>
+            </div>
+          </div>
+
+          <div class="beat" data-beat="2">
+            <span class="beat-tag">03 / Cable-Free Hybrid</span>
+            <h2>Scan a QR code. Or plug in zero-install.</h2>
+            <p>
+              Everyday users connect wirelessly with zero Developer Options using the lightweight Android Companion App.
+              Power users can mirror zero-install over USB or Wi-Fi ADB with bundled scrcpy-server v3.1.
+            </p>
+            <div class="beat-progress">
+              <span class="beat-pill"></span>
+              <span class="beat-pill"></span>
+              <span class="beat-pill is-active"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="stage-3d-viewport">
+          <div class="device-3d-rig show-hud" id="deviceRig">
+            <div class="callout-3d callout-left" id="calloutLeft">
+              Option + Drag
+              <small>Move frameless window</small>
+            </div>
+            <div class="callout-3d callout-right" id="calloutRight">
+              60 FPS • H.264
+              <small>AVSampleBufferDisplayLayer</small>
+            </div>
+
+            <div class="device-3d-screen">
+              <div class="fold-hinge"></div>
+
+              <div class="rig-hover-top">
+                <span class="live-dot"></span>
+                <span id="rigDeviceLabel">Galaxy Z Fold5 • Cover</span>
+              </div>
+
+              <div class="mock-wallpaper">
+                <div class="mock-statusbar">
+                  <span>09:41</span>
+                  <span>5G • 100%</span>
+                </div>
+                <div class="mock-widgets">
+                  <div class="mock-card">
+                    <div class="kicker" id="rigCardKicker">1:1 REAL PHYSICAL SCALE</div>
+                    <div class="big" id="rigCardTitle">Zero Latency</div>
+                  </div>
+                  <div class="mock-card">
+                    <div class="kicker">DIRECT INTERACTION</div>
+                    <div class="mock-icons">
+                      <div class="mock-app-icon"></div>
+                      <div class="mock-app-icon"></div>
+                      <div class="mock-app-icon"></div>
+                      <div class="mock-app-icon"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <img src="assets/screenshot-easy-mode.png" alt="RemotHP Easy Mode" class="rig-real-shot" />
+
+              <div class="rig-hover-bar">
+                <span>◀</span>
+                <span>●</span>
+                <span>▢</span>
+                <span>|</span>
+                <span id="rigScaleBadge">1:1 Real</span>
+                <span>↻</span>
+                <span>✕</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Foldable & 1:1 Scale Studio Section -->
+  <section class="section" id="foldable">
+    <div class="container">
+      <div class="split-showcase reveal">
+        <div class="split-media">
+          <img src="assets/foldable-3d.png" alt="Foldable smartphone dual-screen 3D studio render" />
+        </div>
+        <div>
+          <div class="section-kicker">Precision Hardware Profiling</div>
+          <h2 style="font-size: clamp(30px, 4vw, 44px); font-weight: 700; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 14px;">
+            Built for phones, tablets, and Foldables.
+          </h2>
+          <p style="font-size: 16.5px; color: var(--ink-secondary); line-height: 1.6;">
+            RemotHP automatically probes your device model, resolution, and DPI — adapting corner radius,
+            window aspect ratio, and dual-screen controls with zero manual setup.
+          </p>
+
+          <div class="feature-list">
+            <div class="feature-row">
+              <div class="feature-icon">📐</div>
+              <div>
+                <h3>True 1:1 Physical Size (Cmd+1)</h3>
+                <p>Matches your Mac's physical millimeters against Android DPI so 1 cm on your phone equals 1 cm on your screen.</p>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-icon">📱</div>
+              <div>
+                <h3>Galaxy Z Fold 4 / 5 / 6 / 7 Dual-Screen</h3>
+                <p>Dynamically switches aspect ratio &amp; corner curvature when folded or unfolded, plus 1-click Cover ↔ Main display swap.</p>
+              </div>
+            </div>
+            <div class="feature-row">
+              <div class="feature-icon">⚡</div>
+              <div>
+                <h3>Direct Touch, Scroll &amp; 2-Way Clipboard</h3>
+                <p>Click, swipe, scroll with your Mac trackpad, type natively, and use Cmd+C / Cmd+V seamlessly across Mac and Android.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hybrid Connection Modes -->
+  <section class="section section-alt" id="modes">
+    <div class="container" style="text-align: center;">
+      <div class="section-header reveal">
+        <div class="section-kicker">Two Ways to Connect</div>
+        <h2>Simple for everyone.<br />Powerful for engineers.</h2>
+        <p>Switch seamlessly between cable-free Easy Mode (zero Developer Options) and Zero-Install Pro Mode.</p>
+      </div>
+
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab is-active" data-mode="easy" role="tab" aria-selected="true">Easy Mode (No Dev Options)</button>
+        <button class="mode-tab" data-mode="pro" role="tab" aria-selected="false">Pro Mode (Zero-Install ADB)</button>
+      </div>
+
+      <div class="mode-panel reveal" id="modePanel" style="text-align: left;">
+        <div class="mode-shot-wrap">
+          <img id="modeImage" src="assets/screenshot-easy-mode.png" alt="RemotHP Easy Mode Screenshot" />
+        </div>
+        <div>
+          <span class="mode-badge" id="modeBadge">FOR EVERYDAY USERS</span>
+          <h3 id="modeTitle">No cable. No Developer Options. Just scan &amp; mirror.</h3>
+          <p id="modeDesc">
+            Install the lightweight RemotHP Android Companion App, connect to the same Wi-Fi or phone Hotspot,
+            and your Mac appears automatically via Bonjour. Enter the 6-character Pair Code and start mirroring immediately.
+          </p>
+          <ul class="check-list" id="modeChecks">
+            <li>Zero Developer Options or ADB commands required</li>
+            <li>Automatic Bonjour / NSD Mac discovery on Wi-Fi &amp; Hotspot</li>
+            <li>Hardware H.264 MediaProjection streaming at 60 FPS</li>
+            <li>Full touch, swipe, scroll, typing &amp; clipboard via AccessibilityService</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bento Grid Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Engineered for macOS</div>
+        <h2>Every detail tuned for zero friction.</h2>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card bento-span-7 reveal">
+          <div class="bento-kicker">Apple Silicon &amp; VideoToolbox</div>
+          <h3>Hardware-accelerated H.264 &amp; H.265 decoding.</h3>
+          <p>
+            Custom Annex-B NAL unit parser feeds Apple's native VideoToolbox and AVSampleBufferDisplayLayer
+            with immediate zero-buffer presentation — staying whisper-quiet and light on 8 GB MacBooks.
+          </p>
+        </div>
+
+        <div class="bento-card bento-span-5 reveal">
+          <div class="bento-kicker">Edge-Gesture Safe</div>
+          <h3>Smart frameless dragging.</h3>
+          <p>
+            Drag from the hover top pill, outer bezel, or Option+Drag anywhere — Android's edge-swipe Back and Home gestures always stay intact.
+          </p>
+        </div>
+
+        <div class="bento-card bento-span-5 reveal">
+          <div class="bento-kicker">Keyboard Native</div>
+          <h3>macOS shortcuts built right in.</h3>
+          <p>Type directly into Android apps and control your window with native macOS shortcuts.</p>
+          <div class="shortcut-chips">
+            <span class="kbd-chip">Cmd + C / V</span>
+            <span class="kbd-chip">Cmd + 1 Scale</span>
+            <span class="kbd-chip">Cmd + R Rotate</span>
+            <span class="kbd-chip">Cmd + B Bezel</span>
+            <span class="kbd-chip">Cmd + T Pin</span>
+          </div>
+        </div>
+
+        <div class="bento-card bento-span-7 reveal">
+          <div class="bento-kicker">Resilience &amp; Clean Teardown</div>
+          <h3>Auto-reconnects on drops. Cleans up on quit.</h3>
+          <p>
+            If Wi-Fi blips or a cable loosens, RemotHP automatically retries in the background. When you close the window or quit,
+            remote scrcpy-server processes and ADB forward tunnels are synchronously terminated.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- System Architecture Blueprint -->
+  <section class="section section-alt" id="architecture">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-kicker">Under the Hood</div>
+        <h2>System Architecture Blueprint.</h2>
+        <p>Click the blueprint below to inspect the full hybrid Android-to-macOS pipeline in detail.</p>
+      </div>
+
+      <div class="blueprint-frame reveal" id="blueprintTrigger" title="Click to zoom">
+        <img src="assets/architecture-blueprint.png" alt="RemotHP System Architecture Blueprint" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Download CTA -->
+  <section class="section" id="download">
+    <div class="container">
+      <div class="cta-box reveal">
+        <img src="assets/logo.png" alt="RemotHP Logo" />
+        <h2>Ready to mirror Android on your Mac?</h2>
+        <p>
+          Open-source native Swift for macOS 14+ with bundled scrcpy-server v3.1 and Android Companion APK.
+        </p>
+        <div class="hero-actions" style="margin-bottom: 0;">
+          <a href="../build/RemotHP.app" class="btn btn-primary">macOS App Bundle</a>
+          <a href="../android-companion/app/build/outputs/apk/debug/app-debug.apk" class="btn btn-secondary">Android Companion APK</a>
+        </div>
+        <div class="code-snippet">
+          ./scripts/build-app.sh &amp;&amp; open build/RemotHP.app
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>RemotHP</strong> — Frameless Android Mirroring for macOS.</div>
+      <div>Built with Swift, VideoToolbox &amp; Kotlin by AISemutOrg.</div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal for Blueprint -->
+  <div class="lightbox" id="lightbox">
+    <img src="assets/architecture-blueprint.png" alt="RemotHP System Architecture Blueprint Zoomed" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/DerivedSources/resource_bundle_accessor.swift" : {
+    "abi-baseline-json" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP.abi.json",
+    "const-values" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary.swiftconstvalues",
+    "dependencies" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary.d",
+    "diagnostics" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP-primary.dia",
+    "swiftdoc" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP.swiftdoc",
+    "swiftmodule" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP.swiftmodule",
+    "swiftsourceinfo" : "/Users/obiesan/Documents/Coding/AISemutOrg/remothp/.build/out/Intermediates.noindex/RemotHP.build/Release/RemotHP-p.build/Objects-normal/arm64/RemotHP.swiftsourceinfo"
+  }
+}
