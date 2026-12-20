@@ -520,6 +520,7 @@ public struct OnboardingView: View {
             .pickerStyle(.segmented)
 
             Toggle("Thin Phone Bezel", isOn: $state.showBezel).font(.system(size: 11.5))
+            Toggle("Turn Off Phone Screen on Mirror (Pro)", isOn: $state.turnScreenOffOnConnect).font(.system(size: 11.5))
             Toggle("Auto-Connect Nearby Wi-Fi", isOn: $state.autoConnectNearbyWiFi).font(.system(size: 11.5))
             Toggle("Auto-Mirror Single Device", isOn: $state.autoMirrorSingleDevice).font(.system(size: 11.5))
             Toggle("Auto-Reconnect", isOn: $state.autoReconnect).font(.system(size: 11.5))

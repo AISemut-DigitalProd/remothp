@@ -271,10 +271,14 @@ public final class InputHandler {
         }
     }
 
-    /// Turns the physical Android screen off (or back on) while keeping full remote control active (Pro Mode / scrcpy).
+    /// Turns the physical Android screen off/on (Pro Mode / scrcpy) or toggles 1% ultra-dim standby (Easy Mode / Companion).
     public func setDisplayPower(on: Bool) {
-        guard transportMode == .scrcpy else { return }
-        sendScrcpy(ControlMessage.setDisplayPower(on: on))
+        switch transportMode {
+        case .scrcpy:
+            sendScrcpy(ControlMessage.setDisplayPower(on: on))
+        case .companion:
+            emitCompanion(["t": "screen_dim", "on": !on])
+        }
     }
 
     private func sendKeyPress(keycode: UInt32, metaState: UInt32 = 0) {

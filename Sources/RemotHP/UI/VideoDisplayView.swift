@@ -17,8 +17,9 @@ public final class VideoCanvasNSView: NSView {
         super.init(frame: .zero)
         self.wantsLayer = true
         self.layer?.backgroundColor = NSColor.black.cgColor
-        self.layer?.addSublayer(displayLayer)
+        displayLayer.autoresizingMask = [.layerWidthSizable, .layerHeightSizable]
         displayLayer.frame = bounds
+        self.layer?.addSublayer(displayLayer)
     }
 
     @available(*, unavailable)
@@ -29,8 +30,17 @@ public final class VideoCanvasNSView: NSView {
     public override var acceptsFirstResponder: Bool { true }
     public override var isFlipped: Bool { false }
 
+    public override func setFrameSize(_ newSize: NSSize) {
+        super.setFrameSize(newSize)
+        syncDisplayLayerFrame()
+    }
+
     public override func layout() {
         super.layout()
+        syncDisplayLayerFrame()
+    }
+
+    private func syncDisplayLayerFrame() {
         CATransaction.begin()
         CATransaction.setDisableActions(true)
         displayLayer.frame = bounds

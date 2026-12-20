@@ -5,15 +5,28 @@ import android.accessibilityservice.GestureDescription
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.graphics.Color
 import android.graphics.Path
+import android.graphics.PixelFormat
+import android.hardware.display.DisplayManager
+import android.os.Build
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.util.DisplayMetrics
+import android.util.Log
+import android.view.Display
+import android.view.Gravity
+import android.view.View
+import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import org.json.JSONObject
 import kotlin.math.abs
 
 /**
- * Executes touch, swipe, scroll, navigation, and typing from macOS without Developer Options / ADB.
+ * Executes touch, swipe, scroll, navigation, typing, and reliable standby keep-awake overlay
+ * from macOS without Developer Options / ADB.
  */
 class RemoteControlAccessibilityService : AccessibilityService() {
 
@@ -21,6 +34,11 @@ class RemoteControlAccessibilityService : AccessibilityService() {
         @Volatile
         var instance: RemoteControlAccessibilityService? = null
     }
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private var keepAwakeView: View? = null
+    private var isKeepAwakeActive: Boolean = false
+    private var isDimStandby: Boolean = false
 
     private var touchStartX: Float = 0f
     private var touchStartY: Float = 0f
@@ -30,14 +48,73 @@ class RemoteControlAccessibilityService : AccessibilityService() {
     override fun onServiceConnected() {
         super.onServiceConnected()
         instance = this
+        if (MirrorForegroundService.isRunning) {
+            setStandbyKeepAwake(active = true, dimScreen = isDimStandby)
+        }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
     override fun onInterrupt() {}
 
     override fun onDestroy() {
+        removeKeepAwakeOverlayNow()
         if (instance === this) instance = null
         super.onDestroy()
+    }
+
+    /**
+     * Maintains a 1x1 transparent TYPE_ACCESSIBILITY_OVERLAY window with FLAG_KEEP_SCREEN_ON
+     * so Android never times out or kills MediaProjection while mirroring.
+     * When [dimScreen] is true, sets hardware screenBrightness to 1% (ultra-dim standby)
+     * without affecting MediaProjection capture brightness on Mac.
+     */
+    fun setStandbyKeepAwake(active: Boolean, dimScreen: Boolean = isDimStandby) {
+        isKeepAwakeActive = active
+        isDimStandby = dimScreen
+        mainHandler.post {
+            if (!active) {
+                removeKeepAwakeOverlayNow()
+                return@post
+            }
+            try {
+                val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+                val params = WindowManager.LayoutParams(
+                    1,
+                    1,
+                    WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
+                    WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON or
+                        WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                        WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or
+                        WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+                    PixelFormat.TRANSLUCENT
+                ).apply {
+                    gravity = Gravity.TOP or Gravity.START
+                    x = 0
+                    y = 0
+                    screenBrightness = if (dimScreen) 0.01f else WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE
+                }
+
+                val existing = keepAwakeView
+                if (existing != null) {
+                    wm.updateViewLayout(existing, params)
+                } else {
+                    val v = View(this).apply { setBackgroundColor(Color.TRANSPARENT) }
+                    wm.addView(v, params)
+                    keepAwakeView = v
+                }
+            } catch (e: Exception) {
+                Log.w("RemotHP", "Could not update keep-awake overlay", e)
+            }
+        }
+    }
+
+    private fun removeKeepAwakeOverlayNow() {
+        val v = keepAwakeView ?: return
+        keepAwakeView = null
+        try {
+            val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+            wm.removeViewImmediate(v)
+        } catch (_: Exception) {}
     }
 
     fun handleControlJson(jsonStr: String) {
@@ -54,6 +131,37 @@ class RemoteControlAccessibilityService : AccessibilityService() {
             "text" -> handleText(obj.optString("s"))
             "key" -> handleKey(obj.optString("k"))
             "clipboard" -> handleClipboard(obj.optString("s"), obj.optBoolean("paste", true))
+            "screen_dim" -> {
+                val dim = obj.optBoolean("on", false)
+                setStandbyKeepAwake(active = true, dimScreen = dim)
+            }
+        }
+    }
+
+    /// Returns the fresh physical display pixel size (updates immediately on Fold/Unfold & rotation)
+    /// so touch coordinates align 1:1 with MediaProjection video frames.
+    private fun getRealScreenSize(): Pair<Float, Float> {
+        val dm = getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
+        val display = dm.getDisplay(Display.DEFAULT_DISPLAY)
+        if (display != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val displayCtx = createDisplayContext(display)
+            val wm = displayCtx.getSystemService(WindowManager::class.java)
+            if (wm != null) {
+                val bounds = wm.maximumWindowMetrics.bounds
+                if (bounds.width() > 0 && bounds.height() > 0) {
+                    return Pair(bounds.width().toFloat(), bounds.height().toFloat())
+                }
+            }
+        }
+        val wm = getSystemService(Context.WINDOW_SERVICE) as WindowManager
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            val bounds = wm.maximumWindowMetrics.bounds
+            Pair(bounds.width().toFloat(), bounds.height().toFloat())
+        } else {
+            val metrics = DisplayMetrics()
+            @Suppress("DEPRECATION")
+            wm.defaultDisplay.getRealMetrics(metrics)
+            Pair(metrics.widthPixels.toFloat(), metrics.heightPixels.toFloat())
         }
     }
 
@@ -62,12 +170,11 @@ class RemoteControlAccessibilityService : AccessibilityService() {
         val x = obj.optDouble("x", 0.0).toFloat()
         val y = obj.optDouble("y", 0.0).toFloat()
 
-        // Scale from stream coordinates to current physical display pixels
-        val metrics = resources.displayMetrics
-        val streamW = obj.optDouble("w", metrics.widthPixels.toDouble()).toFloat().coerceAtLeast(1f)
-        val streamH = obj.optDouble("h", metrics.heightPixels.toDouble()).toFloat().coerceAtLeast(1f)
-        val sx = (x / streamW) * metrics.widthPixels
-        val sy = (y / streamH) * metrics.heightPixels
+        val (realW, realH) = getRealScreenSize()
+        val streamW = obj.optDouble("w", realW.toDouble()).toFloat().coerceAtLeast(1f)
+        val streamH = obj.optDouble("h", realH.toDouble()).toFloat().coerceAtLeast(1f)
+        val sx = (x / streamW) * realW
+        val sy = (y / streamH) * realH
 
         when (action) {
             0 -> { // DOWN
@@ -95,16 +202,16 @@ class RemoteControlAccessibilityService : AccessibilityService() {
     }
 
     private fun handleScroll(obj: JSONObject) {
-        val metrics = resources.displayMetrics
-        val streamW = obj.optDouble("w", metrics.widthPixels.toDouble()).toFloat().coerceAtLeast(1f)
-        val streamH = obj.optDouble("h", metrics.heightPixels.toDouble()).toFloat().coerceAtLeast(1f)
-        val sx = (obj.optDouble("x", streamW / 2.0).toFloat() / streamW) * metrics.widthPixels
-        val sy = (obj.optDouble("y", streamH / 2.0).toFloat() / streamH) * metrics.heightPixels
+        val (realW, realH) = getRealScreenSize()
+        val streamW = obj.optDouble("w", realW.toDouble()).toFloat().coerceAtLeast(1f)
+        val streamH = obj.optDouble("h", realH.toDouble()).toFloat().coerceAtLeast(1f)
+        val sx = (obj.optDouble("x", streamW / 2.0).toFloat() / streamW) * realW
+        val sy = (obj.optDouble("y", streamH / 2.0).toFloat() / streamH) * realH
         val dx = obj.optDouble("dx", 0.0).toFloat().coerceIn(-300f, 300f)
         val dy = obj.optDouble("dy", 0.0).toFloat().coerceIn(-300f, 300f)
 
-        val endX = (sx + dx).coerceIn(10f, metrics.widthPixels - 10f)
-        val endY = (sy + dy).coerceIn(10f, metrics.heightPixels - 10f)
+        val endX = (sx + dx).coerceIn(10f, realW - 10f)
+        val endY = (sy + dy).coerceIn(10f, realH - 10f)
 
         val path = Path().apply {
             moveTo(sx, sy)

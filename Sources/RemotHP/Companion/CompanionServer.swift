@@ -10,6 +10,7 @@ public protocol CompanionServerDelegate: AnyObject {
     func companionServer(_ server: CompanionServer, didAcceptHandshake meta: CompanionProtocol.HandshakeMeta)
     func companionServer(_ server: CompanionServer, didReceiveVideoPacket packet: ScrcpyVideoPacket)
     func companionServer(_ server: CompanionServer, didReceiveClipboard text: String)
+    func companionServer(_ server: CompanionServer, didResizeStream width: Int, height: Int, dpi: Int)
     func companionServer(_ server: CompanionServer, didDisconnectWithError error: Error?)
 }
 
@@ -273,6 +274,21 @@ public final class CompanionServer: @unchecked Sendable {
                         }
                         self.readNextPacket(on: connection)
                     }
+                }
+
+            case CompanionProtocol.packetTypeResize:
+                self.receiveExact(12, on: connection) { [weak self] dimData in
+                    guard let self, let dimData else {
+                        connection.cancel()
+                        return
+                    }
+                    let width = Int(ScrcpyProtocol.readUInt32BE(dimData, offset: 0))
+                    let height = Int(ScrcpyProtocol.readUInt32BE(dimData, offset: 4))
+                    let dpi = Int(ScrcpyProtocol.readUInt32BE(dimData, offset: 8))
+                    if width > 0, height > 0 {
+                        self.delegate?.companionServer(self, didResizeStream: width, height: height, dpi: dpi)
+                    }
+                    self.readNextPacket(on: connection)
                 }
 
             default:

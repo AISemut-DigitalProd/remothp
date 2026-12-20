@@ -9,6 +9,7 @@ import android.media.projection.MediaProjectionManager
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
+import android.view.WindowManager
 import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
@@ -215,6 +216,11 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateButtonState(running: Boolean) {
         actionButton.text = if (running) "Stop Mirroring" else "Start Mirroring to Mac"
+        if (running) {
+            window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        } else {
+            window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
     }
 
     private fun startMirroringFlow() {

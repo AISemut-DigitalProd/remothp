@@ -109,6 +109,12 @@ public final class AppState: ObservableObject {
         }
     }
 
+    @Published public var turnScreenOffOnConnect: Bool = false {
+        didSet {
+            UserDefaults.standard.set(turnScreenOffOnConnect, forKey: "remothp.turnScreenOffOnConnect")
+        }
+    }
+
     @Published public var selectedCodec: ScrcpyVideoCodec = .h264
 
     // Wireless Connect & Pairing Inputs
@@ -156,6 +162,7 @@ public final class AppState: ObservableObject {
         self.autoReconnect = UserDefaults.standard.object(forKey: "remothp.autoReconnect") as? Bool ?? true
         self.autoConnectNearbyWiFi = UserDefaults.standard.object(forKey: "remothp.autoConnectNearbyWiFi") as? Bool ?? true
         self.autoMirrorSingleDevice = UserDefaults.standard.object(forKey: "remothp.autoMirrorSingleDevice") as? Bool ?? false
+        self.turnScreenOffOnConnect = UserDefaults.standard.object(forKey: "remothp.turnScreenOffOnConnect") as? Bool ?? false
 
         self.adbManager = ADBManager(
             customADBPath: savedADB.isEmpty ? nil : savedADB,
@@ -408,7 +415,6 @@ public final class AppState: ObservableObject {
     }
 
     public func togglePhoneScreenPower() {
-        guard activeTransportMode == .scrcpy else { return }
         isPhoneScreenOff.toggle()
         inputHandler.setDisplayPower(on: !isPhoneScreenOff)
     }
@@ -521,6 +527,10 @@ extension AppState: ScrcpyClientDelegate {
                 deviceDPI: self.activeDisplayDPI,
                 animated: true
             )
+            if self.turnScreenOffOnConnect {
+                self.isPhoneScreenOff = true
+                self.inputHandler.setDisplayPower(on: false)
+            }
         }
     }
 
@@ -623,6 +633,10 @@ extension AppState: CompanionServerDelegate {
                 deviceDPI: self.activeDisplayDPI,
                 animated: true
             )
+            if self.turnScreenOffOnConnect {
+                self.isPhoneScreenOff = true
+                self.inputHandler.setDisplayPower(on: false)
+            }
         }
     }
 
@@ -635,6 +649,31 @@ extension AppState: CompanionServerDelegate {
             let pb = NSPasteboard.general
             pb.clearContents()
             pb.setString(text, forType: .string)
+        }
+    }
+
+    nonisolated public func companionServer(_ server: CompanionServer, didResizeStream width: Int, height: Int, dpi: Int) {
+        let newSize = CGSize(width: width, height: height)
+        Task { @MainActor [weak self] in
+            guard let self, self.activeTransportMode == .companion else { return }
+            if let old = self.activeProfile {
+                let effectiveDPI = dpi > 0 ? dpi : old.densityDPI
+                self.activeProfile = DeviceHardwareProfile(
+                    manufacturer: old.manufacturer,
+                    modelCode: old.modelCode,
+                    marketName: old.marketName,
+                    physicalWidth: width,
+                    physicalHeight: height,
+                    densityDPI: effectiveDPI,
+                    isFoldableBook: old.isFoldableBook,
+                    isFlip: old.isFlip,
+                    isTablet: old.isTablet,
+                    displays: [
+                        AndroidDisplayInfo(id: 0, name: "Screen", width: width, height: height, densityDPI: effectiveDPI)
+                    ]
+                )
+            }
+            self.handleVideoSizeChanged(newSize)
         }
     }
 

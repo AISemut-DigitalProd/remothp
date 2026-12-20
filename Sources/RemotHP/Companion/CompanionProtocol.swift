@@ -9,6 +9,7 @@ public enum CompanionProtocol {
 
     public static let packetTypeVideo: UInt8 = 0x10
     public static let packetTypeClipboard: UInt8 = 0x11
+    public static let packetTypeResize: UInt8 = 0x12
 
     public static let flagConfig: UInt64 = 1 << 63
     public static let flagKeyFrame: UInt64 = 1 << 62

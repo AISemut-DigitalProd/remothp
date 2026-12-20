@@ -151,10 +151,19 @@ public final class VideoDecoder: @unchecked Sendable {
         self.formatDescription = validDesc
         self.prepareHardwareDecompressionSession(for: validDesc)
 
-        let dims = CMVideoFormatDescriptionGetDimensions(validDesc)
-        let newSize = CGSize(width: CGFloat(dims.width), height: CGFloat(dims.height))
+        let presDims = CMVideoFormatDescriptionGetPresentationDimensions(
+            validDesc,
+            usePixelAspectRatio: true,
+            useCleanAperture: true
+        )
+        let newSize = CGSize(width: round(presDims.width), height: round(presDims.height))
         if newSize.width > 0, newSize.height > 0, newSize != lastDimensions {
+            let hadPrevious = lastDimensions.width > 0 && lastDimensions.height > 0
             lastDimensions = newSize
+            if hadPrevious {
+                displayLayer.sampleBufferRenderer.flush(removingDisplayedImage: false)
+                waitingForKeyFrame = true
+            }
             DispatchQueue.main.async { [weak self] in
                 self?.onVideoSizeChanged?(newSize)
             }

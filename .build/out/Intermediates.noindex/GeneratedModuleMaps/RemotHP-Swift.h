@@ -400,6 +400,7 @@ SWIFT_CLASS("_TtC7RemotHP17VideoCanvasNSView")
 - (nullable instancetype)initWithCoder:(NSCoder * _Nonnull)coder OBJC_DESIGNATED_INITIALIZER SWIFT_UNAVAILABLE;
 @property (nonatomic, readonly) BOOL acceptsFirstResponder;
 @property (nonatomic, readonly, getter=isFlipped) BOOL flipped;
+- (void)setFrameSize:(NSSize)newSize;
 - (void)layout;
 - (void)updateTrackingAreas;
 - (void)mouseEntered:(NSEvent * _Nonnull)event;

@@ -77,15 +77,15 @@ public struct FloatingControlBar: View {
 
             divider
 
-            // Physical Screen Off / On (Pro Mode / scrcpy-server)
-            if state.activeTransportMode == .scrcpy {
-                controlButton(
-                    icon: state.isPhoneScreenOff ? "moon.fill" : "moon",
-                    help: state.isPhoneScreenOff ? "Turn Phone Screen On" : "Turn Phone Screen Off (Keep Controlling)",
-                    isActive: state.isPhoneScreenOff
-                ) {
-                    state.togglePhoneScreenPower()
-                }
+            // Physical Screen Off (Pro Mode / scrcpy) or 1% Ultra-Dim Standby (Easy Mode / Companion)
+            controlButton(
+                icon: state.isPhoneScreenOff ? "moon.fill" : "moon",
+                help: state.activeTransportMode == .scrcpy
+                    ? (state.isPhoneScreenOff ? "Turn Phone Screen On" : "Turn Phone Screen Off (iPhone Mode)")
+                    : (state.isPhoneScreenOff ? "Restore Phone Screen Brightness" : "Ultra-Dim Standby 1% (Never Sleep)"),
+                isActive: state.isPhoneScreenOff
+            ) {
+                state.togglePhoneScreenPower()
             }
 
             // Switch Cover / Main display on Foldables

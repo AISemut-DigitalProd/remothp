@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:2:1-46:12
-INJECTED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:2:1-46:12
-INJECTED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:2:1-46:12
-INJECTED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:2:1-46:12
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:2:1-47:12
+INJECTED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:2:1-47:12
+INJECTED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:2:1-47:12
+INJECTED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:2:1-47:12
 MERGED from [com.google.android.material:material:1.12.0] /Users/obiesan/.gradle/caches/9.5.1/transforms/3031fc36b84de47bec2137db409e91b4/transformed/material-1.12.0/AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.appcompat:appcompat-resources:1.7.0] /Users/obiesan/.gradle/caches/9.5.1/transforms/1a8950ca3c6d84b40e33ecf63bef1695/transformed/appcompat-resources-1.7.0/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /Users/obiesan/.gradle/caches/9.5.1/transforms/d2e162d73a973d03da5e8dc715f5ba59/transformed/constraintlayout-2.0.1/AndroidManifest.xml:2:1-11:12
@@ -77,9 +77,13 @@ uses-permission#android.permission.POST_NOTIFICATIONS
 ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:9:5-77
 	android:name
 		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:9:22-74
+uses-permission#android.permission.WAKE_LOCK
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:10:5-68
+	android:name
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:10:22-65
 application
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:11:5-45:19
-INJECTED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:11:5-45:19
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:12:5-46:19
+INJECTED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:12:5-46:19
 MERGED from [com.google.android.material:material:1.12.0] /Users/obiesan/.gradle/caches/9.5.1/transforms/3031fc36b84de47bec2137db409e91b4/transformed/material-1.12.0/AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.12.0] /Users/obiesan/.gradle/caches/9.5.1/transforms/3031fc36b84de47bec2137db409e91b4/transformed/material-1.12.0/AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.0.1] /Users/obiesan/.gradle/caches/9.5.1/transforms/d2e162d73a973d03da5e8dc715f5ba59/transformed/constraintlayout-2.0.1/AndroidManifest.xml:9:5-20
@@ -101,61 +105,61 @@ MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] /Users/obie
 	android:appComponentFactory
 		ADDED from [androidx.core:core:1.15.0] /Users/obiesan/.gradle/caches/9.5.1/transforms/03dad8d030ca95e46dbd75572c735eb1/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
 	android:supportsRtl
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:16:9-35
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:17:9-35
 	android:label
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:15:9-32
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:16:9-32
 	android:roundIcon
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:14:9-48
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:15:9-48
 	android:icon
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:13:9-43
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:14:9-43
 	android:allowBackup
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:12:9-35
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:13:9-35
 	android:theme
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:17:9-64
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:18:9-64
 activity#org.aisemut.remothp.MainActivity
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:19:9-26:20
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:20:9-27:20
 	android:exported
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:21:13-36
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:22:13-36
 	android:name
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:20:13-41
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:21:13-41
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:22:13-25:29
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:23:13-26:29
 action#android.intent.action.MAIN
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:23:17-69
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:24:17-69
 	android:name
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:23:25-66
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:24:25-66
 category#android.intent.category.LAUNCHER
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:24:17-77
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:25:17-77
 	android:name
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:24:27-74
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:25:27-74
 service#org.aisemut.remothp.MirrorForegroundService
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:28:9-31:63
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:29:9-32:63
 	android:exported
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:30:13-37
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:31:13-37
 	android:foregroundServiceType
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:31:13-60
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:32:13-60
 	android:name
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:29:13-52
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:30:13-52
 service#org.aisemut.remothp.RemoteControlAccessibilityService
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:33:9-43:19
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:34:9-44:19
 	android:exported
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:35:13-37
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:36:13-37
 	android:permission
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:36:13-79
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:37:13-79
 	android:name
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:34:13-62
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:35:13-62
 intent-filter#action:name:android.accessibilityservice.AccessibilityService
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:37:13-39:29
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:38:13-40:29
 action#android.accessibilityservice.AccessibilityService
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:38:17-92
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:39:17-92
 	android:name
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:38:25-89
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:39:25-89
 meta-data#android.accessibilityservice
-ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:40:13-42:72
+ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:41:13-43:72
 	android:resource
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:42:17-69
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:43:17-69
 	android:name
-		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:41:17-60
+		ADDED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml:42:17-60
 uses-sdk
 INJECTED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /Users/obiesan/Documents/Coding/AISemutOrg/remothp/android-companion/app/src/main/AndroidManifest.xml
