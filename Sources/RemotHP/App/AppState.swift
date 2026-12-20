@@ -32,6 +32,7 @@ public final class AppState: ObservableObject {
     @Published public var companionPort: UInt16?
     @Published public var companionQRImage: NSImage?
     @Published public var activeTransportMode: InputTransportMode = .scrcpy
+    @Published public var isPhoneScreenOff: Bool = false
 
     // Environment status
     @Published public var adbPath: String?
@@ -406,6 +407,12 @@ public final class AppState: ObservableObject {
         scaleMode = scaleMode.next
     }
 
+    public func togglePhoneScreenPower() {
+        guard activeTransportMode == .scrcpy else { return }
+        isPhoneScreenOff.toggle()
+        inputHandler.setDisplayPower(on: !isPhoneScreenOff)
+    }
+
     public func sendControlData(_ data: Data) {
         scrcpyClient?.sendControl(data)
     }
@@ -422,6 +429,7 @@ public final class AppState: ObservableObject {
         activeDevice = nil
         activeProfile = nil
         selectedDisplayId = 0
+        isPhoneScreenOff = false
         connectionState = .idle
         window?.allowsBackgroundDrag = true
         window?.resizeToOnboarding(animated: true)

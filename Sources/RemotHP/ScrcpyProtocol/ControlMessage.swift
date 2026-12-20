@@ -119,6 +119,11 @@ public enum ControlMessage {
         return data
     }
 
+    /// Type 10: SET_DISPLAY_POWER (2 bytes: 0 = turn physical screen off while mirroring, 1 = turn on)
+    public static func setDisplayPower(on: Bool) -> Data {
+        Data([10, on ? 1 : 0])
+    }
+
     /// Type 11: ROTATE_DEVICE (1 byte)
     public static func rotateDevice() -> Data {
         Data([11])

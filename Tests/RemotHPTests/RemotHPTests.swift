@@ -103,6 +103,8 @@ final class RemotHPTests: XCTestCase {
         XCTAssertEqual(ScrcpyProtocol.readUInt32BE(clipMsg, offset: 10), 4)
 
         XCTAssertEqual(ControlMessage.backOrScreenOn(action: .down), Data([4, 0]))
+        XCTAssertEqual(ControlMessage.setDisplayPower(on: false), Data([10, 0]))
+        XCTAssertEqual(ControlMessage.setDisplayPower(on: true), Data([10, 1]))
         XCTAssertEqual(ControlMessage.rotateDevice(), Data([11]))
     }
 

@@ -271,6 +271,12 @@ public final class InputHandler {
         }
     }
 
+    /// Turns the physical Android screen off (or back on) while keeping full remote control active (Pro Mode / scrcpy).
+    public func setDisplayPower(on: Bool) {
+        guard transportMode == .scrcpy else { return }
+        sendScrcpy(ControlMessage.setDisplayPower(on: on))
+    }
+
     private func sendKeyPress(keycode: UInt32, metaState: UInt32 = 0) {
         sendScrcpy(ControlMessage.injectKeycode(action: .down, keycode: keycode, metaState: metaState))
         sendScrcpy(ControlMessage.injectKeycode(action: .up, keycode: keycode, metaState: metaState))

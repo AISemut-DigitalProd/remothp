@@ -19,13 +19,14 @@ public struct MirrorContentView: View {
     @ObservedObject var state: AppState
     @State private var isHoveringScreen: Bool = false
     @State private var isHoveringControls: Bool = false
+    @State private var isControlBarExpanded: Bool = false
 
     public init(state: AppState) {
         self.state = state
     }
 
-    private var showControls: Bool {
-        isHoveringScreen || isHoveringControls
+    private var showTopPill: Bool {
+        isHoveringScreen || isHoveringControls || isControlBarExpanded
     }
 
     public var body: some View {
@@ -64,7 +65,7 @@ public struct MirrorContentView: View {
             .clipShape(RoundedRectangle(cornerRadius: innerRadius, style: .continuous))
 
             // Top hover drag pill (iPhone Mirroring style — drag directly to move the frameless window)
-            if case .streaming(let deviceName, _) = state.connectionState, showControls {
+            if case .streaming(let deviceName, _) = state.connectionState, showTopPill {
                 VStack {
                     HStack(spacing: 6) {
                         Circle()
@@ -77,6 +78,11 @@ public struct MirrorContentView: View {
                         if state.activeFormFactor != .standardPhone {
                             Text(state.activeFormFactor.displayLabel)
                                 .font(.system(size: 9.5, weight: .semibold))
+                                .foregroundStyle(Color.accentColor)
+                        }
+                        if state.isPhoneScreenOff {
+                            Image(systemName: "moon.fill")
+                                .font(.system(size: 9))
                                 .foregroundStyle(Color.accentColor)
                         }
                         Image(systemName: "line.3.horizontal")
@@ -101,26 +107,29 @@ public struct MirrorContentView: View {
                 .transition(.opacity.combined(with: .move(edge: .top)))
             }
 
-            // Bottom floating auto-hide control bar
-            if case .streaming = state.connectionState, showControls {
-                VStack {
+            // Middle-right toggle button + vertical expandable control bar (never blocks bottom nav/keyboard)
+            if case .streaming = state.connectionState {
+                HStack {
                     Spacer()
                     FloatingControlBar(
                         state: state,
+                        isExpanded: $isControlBarExpanded,
                         onBack: { state.inputHandler.sendBack() },
                         onHome: { state.inputHandler.sendHome() },
                         onRecents: { state.inputHandler.sendRecents() },
                         onRotate: { state.inputHandler.sendRotate() },
-                        onDisconnect: { state.disconnect() }
+                        onDisconnect: {
+                            isControlBarExpanded = false
+                            state.disconnect()
+                        }
                     )
+                    .padding(.trailing, 6)
                     .onHover { hovering in
                         withAnimation(.easeInOut(duration: 0.18)) {
                             isHoveringControls = hovering
                         }
                     }
-                    .padding(.bottom, 14)
                 }
-                .transition(.opacity.combined(with: .move(edge: .bottom)))
             }
 
             if case .connecting(let deviceName, let step) = state.connectionState {

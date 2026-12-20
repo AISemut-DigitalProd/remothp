@@ -1,8 +1,10 @@
 import SwiftUI
 
-/// Auto-hiding macOS floating glassmorphism control bar displayed on hover.
+/// Click-to-expand vertical floating control bar anchored at the middle-right edge of the mirrored screen.
 public struct FloatingControlBar: View {
     @ObservedObject var state: AppState
+    @Binding var isExpanded: Bool
+
     public let onBack: () -> Void
     public let onHome: () -> Void
     public let onRecents: () -> Void
@@ -11,6 +13,7 @@ public struct FloatingControlBar: View {
 
     public init(
         state: AppState,
+        isExpanded: Binding<Bool>,
         onBack: @escaping () -> Void,
         onHome: @escaping () -> Void,
         onRecents: @escaping () -> Void,
@@ -18,6 +21,7 @@ public struct FloatingControlBar: View {
         onDisconnect: @escaping () -> Void
     ) {
         self.state = state
+        self._isExpanded = isExpanded
         self.onBack = onBack
         self.onHome = onHome
         self.onRecents = onRecents
@@ -30,14 +34,61 @@ public struct FloatingControlBar: View {
     }
 
     public var body: some View {
-        HStack(spacing: 4) {
+        HStack(alignment: .center, spacing: 6) {
+            if isExpanded {
+                verticalMenu
+                    .transition(.move(edge: .trailing).combined(with: .opacity))
+            }
+
+            // Compact middle-right toggle handle button
+            Button {
+                withAnimation(.spring(response: 0.28, dampingFraction: 0.82)) {
+                    isExpanded.toggle()
+                }
+            } label: {
+                Image(systemName: isExpanded ? "chevron.right" : "chevron.left")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.white.opacity(0.92))
+                    .frame(width: 22, height: 48)
+                    .background(
+                        RoundedRectangle(cornerRadius: 11, style: .continuous)
+                            .fill(.ultraThinMaterial)
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 11, style: .continuous)
+                                    .fill(Color.black.opacity(0.42))
+                            )
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 11, style: .continuous)
+                            .strokeBorder(Color.white.opacity(0.20), lineWidth: 0.8)
+                    )
+                    .shadow(color: .black.opacity(0.32), radius: 8, x: -2, y: 2)
+            }
+            .buttonStyle(.plain)
+            .help(isExpanded ? "Hide Controls" : "Show Controls")
+        }
+    }
+
+    private var verticalMenu: some View {
+        VStack(spacing: 4) {
             controlButton(icon: "chevron.backward", help: "Back", action: onBack)
             controlButton(icon: "circle", help: "Home", action: onHome)
             controlButton(icon: "square.on.square", help: "Recents", action: onRecents)
 
             divider
 
-            // Switch Cover / Main display on Foldables or multi-display phones
+            // Physical Screen Off / On (Pro Mode / scrcpy-server)
+            if state.activeTransportMode == .scrcpy {
+                controlButton(
+                    icon: state.isPhoneScreenOff ? "moon.fill" : "moon",
+                    help: state.isPhoneScreenOff ? "Turn Phone Screen On" : "Turn Phone Screen Off (Keep Controlling)",
+                    isActive: state.isPhoneScreenOff
+                ) {
+                    state.togglePhoneScreenPower()
+                }
+            }
+
+            // Switch Cover / Main display on Foldables
             if availableDisplays.count > 1 {
                 controlButton(
                     icon: "rectangle.2.swap",
@@ -53,22 +104,21 @@ public struct FloatingControlBar: View {
                 }
             }
 
-            // Scale Mode toggle (Fit / 1:1 Real Size / 1:1 Pixel)
+            // Scale Mode toggle (Fit / 1:1 Real / 1:1 Px)
             Button {
                 state.cycleScaleMode()
             } label: {
-                Text(state.scaleMode.shortLabel)
-                    .font(.system(size: 10, weight: .semibold, design: .rounded))
-                    .foregroundStyle(state.scaleMode == .fit ? .white.opacity(0.9) : Color.accentColor)
-                    .padding(.horizontal, 7)
-                    .frame(height: 24)
+                Text(state.scaleMode == .fit ? "Fit" : "1:1")
+                    .font(.system(size: 9.5, weight: .bold, design: .rounded))
+                    .foregroundStyle(state.scaleMode == .fit ? .white.opacity(0.92) : Color.accentColor)
+                    .frame(width: 30, height: 26)
                     .background(
-                        Capsule()
-                            .fill(state.scaleMode == .fit ? Color.white.opacity(0.08) : Color.accentColor.opacity(0.2))
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(state.scaleMode == .fit ? Color.white.opacity(0.08) : Color.accentColor.opacity(0.22))
                     )
             }
             .buttonStyle(.plain)
-            .help("Scale Mode: Fit / 1:1 Real Physical Size / 1:1 Pixel (Cmd+1)")
+            .help("Scale: \(state.scaleMode.shortLabel) (Cmd+1)")
 
             controlButton(icon: "rotate.right", help: "Rotate Screen (Cmd+R)", action: onRotate)
             controlButton(
@@ -93,32 +143,32 @@ public struct FloatingControlBar: View {
             controlButton(
                 icon: "xmark",
                 help: "Disconnect (Cmd+W)",
-                tint: .red.opacity(0.9),
+                tint: .red.opacity(0.92),
                 action: onDisconnect
             )
         }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 6)
+        .padding(.vertical, 8)
+        .padding(.horizontal, 5)
         .background(
-            Capsule(style: .continuous)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .fill(.ultraThinMaterial)
                 .overlay(
-                    Capsule(style: .continuous)
-                        .fill(Color.black.opacity(0.38))
+                    RoundedRectangle(cornerRadius: 18, style: .continuous)
+                        .fill(Color.black.opacity(0.45))
                 )
         )
         .overlay(
-            Capsule(style: .continuous)
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .strokeBorder(Color.white.opacity(0.18), lineWidth: 0.8)
         )
-        .shadow(color: .black.opacity(0.35), radius: 14, y: 6)
+        .shadow(color: .black.opacity(0.38), radius: 14, x: -3, y: 6)
     }
 
     private var divider: some View {
         Rectangle()
             .fill(Color.white.opacity(0.16))
-            .frame(width: 1, height: 15)
-            .padding(.horizontal, 2)
+            .frame(width: 18, height: 1)
+            .padding(.vertical, 2)
     }
 
     private func controlButton(
@@ -130,12 +180,12 @@ public struct FloatingControlBar: View {
     ) -> some View {
         Button(action: action) {
             Image(systemName: icon)
-                .font(.system(size: 12, weight: .semibold))
+                .font(.system(size: 12.5, weight: .semibold))
                 .foregroundStyle(isActive ? Color.accentColor : tint.opacity(0.92))
-                .frame(width: 28, height: 28)
+                .frame(width: 30, height: 30)
                 .background(
                     Circle()
-                        .fill(isActive ? Color.accentColor.opacity(0.18) : Color.white.opacity(0.001))
+                        .fill(isActive ? Color.accentColor.opacity(0.20) : Color.white.opacity(0.001))
                 )
                 .contentShape(Circle())
         }
